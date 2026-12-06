@@ -294,7 +294,7 @@ html[data-theme="dark"] .brand-mark{background:var(--ink);color:#0A0B0D}
 html[data-theme="dark"] .fbtn.on{color:#0A0B0D}
 
 /* ---------- guide cards ---------- */
-.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .gcard{
   position:relative;text-align:left;cursor:pointer;
   background:var(--surface);border:1px solid var(--ctl-line);border-radius:var(--r);
@@ -1116,10 +1116,11 @@ body.nba-mode .mtot{display:none}
   .gcalc{gap:0}
 }
 
-/* ---------- 패드 (768px ~ 1180px): 3카드 한 줄 · 2열 카드 · 터치 친화 ---------- */
+/* ---------- 패드 (768px ~ 1180px): 2×2 카드 · 2열 본문 · 터치 친화 ---------- */
 @media (min-width:768px) and (max-width:1180px){
+  .gcards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gcard.sport{min-height:164px;padding:17px 17px 15px}
-  .sport-name{font-size:38px}
+  .sport-name{font-size:32px}
   .gcard.sport .gsport{font-size:10px}
   .sport-line{font-size:13px}
   .mbtn{min-height:46px;padding:10px 14px;font-size:13px}
@@ -1138,7 +1139,9 @@ body.nba-mode .mtot{display:none}
   .gcalc .card{padding:16px 16px 15px}
   .gcalc .total-v{font-size:30px}
   .gcard.sport{min-height:172px}
-  .sport-name{font-size:42px}
+  .sport-name{font-size:30px}
+  .sport-line{font-size:12px}
+  .gcard.sport .gmeta{font-size:10.5px}
 }
 
 /* ---------- 경기 상세 서브 탭 (동선·교통 / 좌석·시야 / 숙소 / 계산기·예약) ---------- */
