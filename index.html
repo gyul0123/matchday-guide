@@ -1141,7 +1141,7 @@ body.nba-mode .mtot{display:none}
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
   margin:2px 0 16px;padding:5px;
   background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
-  position:sticky;top:calc(var(--topbar-h) - 1px);z-index:6;
+  position:sticky;top:calc(var(--topbar-h) + 53px);z-index:6;
 }
 .gtab{
   display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;
@@ -1164,7 +1164,7 @@ body.nba-mode .mtot{display:none}
   .guide:not([data-gtabactive="calc"]) .gcalc{display:none}
 }
 @media (max-width:560px){
-  .gtabs{gap:3px;padding:4px;margin-bottom:14px}
+  .gtabs{gap:3px;padding:4px;margin-bottom:14px;top:calc(var(--topbar-h) + 42px)}
   .gtab{flex-direction:column;gap:2px;min-height:46px;font-size:10.5px;padding:6px 3px;letter-spacing:-.02em}
   .gtab .gtab-ico{font-size:13px}
 }
