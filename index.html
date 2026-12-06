@@ -521,12 +521,16 @@ html[data-theme="dark"] .total,html[data-theme="dark"] .hero-rail{border:1px sol
 .ptable tr.on td:first-child{box-shadow:inset 2px 0 0 var(--red)}
 .ptable .na{color:var(--muted);font-family:var(--mono);font-size:10px}
 .ptable .sel{font-weight:800}
-.ptable.transit{min-width:640px}
-.ptable.transit td{font-size:11px}
+.ptable.transit{min-width:660px;table-layout:fixed}
+.ptable.transit td{font-size:11px;vertical-align:top}
 .ptable.transit td b{font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
+.ptable.transit th:nth-child(1){width:36%}
+.ptable.transit th:nth-child(2),.ptable.transit th:nth-child(3){width:62px}
+.ptable.transit th:nth-child(4){width:auto;text-align:left}
+.ptable.transit th:nth-child(5){width:94px}
 .ptable.transit th:nth-child(2),.ptable.transit th:nth-child(3){text-align:center}
-.ptable.transit td:nth-child(2),.ptable.transit td:nth-child(3){text-align:center;font-weight:700}
-.ptable.transit td.tfeat{text-align:left;white-space:normal;min-width:150px;color:var(--ink-2);line-height:1.45}
+.ptable.transit td:nth-child(2),.ptable.transit td:nth-child(3){text-align:center;font-weight:700;padding-top:9px}
+.ptable.transit td.tfeat{text-align:left;white-space:normal;color:var(--ink-2);line-height:1.45}
 .ptable.transit td:last-child b{font-family:var(--mono);font-weight:700}
 .tline{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted);margin-top:2px;font-weight:600}
 .transit-pick{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
