@@ -2416,9 +2416,11 @@ var TOPBAR_H = 112;
     if (!card || !s) return;
 
     var img = $('.seatimgbtn img', card);
+    var btn = $('.seatimgbtn', card);
     var tag = $('.seat-tag', card);
     var cap = $('.seatcap', card);
 
+    if (btn) btn.setAttribute('aria-label', s.short + ' 시야 사진 확대');
     if (img) {
       img.src = s.img;
       img.alt = s.short + ' 시야 사진 — ' + s.spec.zone;
