@@ -858,7 +858,7 @@ html[data-theme="dark"] .rpl.venue{color:#0A0B0D}
 .planner{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:980px){ .planner{grid-template-columns:1fr} }
 .mgbar{
-  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.9fr) auto;
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,.7fr) auto;
   gap:9px;align-items:end;
   border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);padding:11px 12px;
 }
@@ -962,6 +962,11 @@ html[data-theme="dark"] .itchip.on{color:#0A0B0D}
 .costline{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink-2);padding:2px 0}
 .costline b{font-weight:700;color:var(--ink)}
 .costcol-sum{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line-2);margin-top:5px;padding-top:5px;font-size:11px;font-weight:800}
+.costcol-sum em,.costtotal em{
+  font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.02em;
+  color:var(--muted);margin-left:4px;
+}
+.costtotal em{color:inherit;opacity:.72;font-size:10px}
 .costtotal{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   margin-top:10px;background:var(--total);color:var(--total-ink);
@@ -1395,7 +1400,7 @@ body.nba-mode .mtot{display:none}
     <figcaption class="seatcap">그랜드스탠드 H/K · 1.2km 직선 끝 T14 헤어핀 최대 추월존 (지붕 있음)</figcaption>
   </figure>
   <div class="specs"><div class="spec"><div class="spec-k">관전 구간</div><div class="spec-v">T14 헤어핀 (1.2km 직선 끝)</div></div><div class="spec"><div class="spec-k">지붕 · 전광판</div><div class="spec-v">지붕 있음 · 대형 전광판</div></div><div class="spec"><div class="spec-k">핵심 포인트</div><div class="spec-v">DRS 풀브레이킹 최다 추월존</div></div><div class="spec"><div class="spec-k">체크 팁</div><div class="spec-v">그늘 쾌적 · 가성비 1순위로 조기 매진</div></div></div>
-  <div class="seatprice"><span>공식홈 <b>336,000원</b></span><span>F1 Tickets <b>390,000원</b></span><span>P1 Travel <b>385,000원</b></span><span>현지가 1,680위안</span></div>
+  <div class="seatprice"><span>공식홈 <b>336,000원</b></span><span>F1 Tickets <b>390,000원</b></span><span>P1 Travel <b>385,000원</b></span><span>마이리얼트립 <b>380,000원</b></span><span>현지가 1,680위안</span></div>
   <div class="seatwarn"></div>
 </section>
           
@@ -1406,11 +1411,11 @@ body.nba-mode .mtot{display:none}
   </div>
   <div class="tablescroll">
     <table class="ptable">
-      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>F1 Tickets</th><th>P1 Travel</th><th>현지가</th></tr></thead>
-      <tbody><tr data-seat="0" class=""><td><b>C/F/J 잔디</b></td><td>C/F/J 잔디 언덕 구역</td><td><b>9.6만</b></td><td class="na">미판매</td><td class="na">미판매</td><td class="na">480위안</td></tr><tr data-seat="1" class=""><td><b>E석</b></td><td>T11~13 코너 &amp; 백스트레이트</td><td><b>31.6만</b></td><td><b>34.0만</b></td><td><b>31.1만</b></td><td class="na">1,580위안</td></tr><tr data-seat="2" class="on"><td><b>H/K 헤어핀</b></td><td>T14 헤어핀 (1.2km 직선 끝)</td><td><b>33.6만</b></td><td><b>39.0만</b></td><td><b>38.5만</b></td><td class="na">1,680위안</td></tr><tr data-seat="3" class=""><td><b>B 1번코너</b></td><td>T1~3 달팽이 코너 · 피트 출구</td><td><b>43.6만</b></td><td><b>50.0만</b></td><td><b>49.5만</b></td><td class="na">2,180위안</td></tr><tr data-seat="4" class=""><td><b>A LOW</b></td><td>메인 스트레이트 하단 (1층)</td><td><b>51.6만</b></td><td><b>60.0만</b></td><td><b>59.5만</b></td><td class="na">2,580위안</td></tr><tr data-seat="5" class=""><td><b>A HIGH</b></td><td>메인 스트레이트 상단 (2층)</td><td><b>65.6만</b></td><td><b>81.5만</b></td><td><b>81.5만</b></td><td class="na">3,280위안</td></tr></tbody>
+      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>F1 Tickets</th><th>P1 Travel</th><th>마이리얼트립</th><th>현지가</th></tr></thead>
+      <tbody><tr data-seat="0" class=""><td><b>C/F/J 잔디</b></td><td>C/F/J 잔디 언덕 구역</td><td><b>9.6만</b></td><td class="na">미판매</td><td class="na">미판매</td><td><b>19.0만</b></td><td class="na">480위안</td></tr><tr data-seat="1" class=""><td><b>E석</b></td><td>T11~13 코너 &amp; 백스트레이트</td><td><b>31.6만</b></td><td><b>34.0만</b></td><td><b>31.1만</b></td><td><b>36.0만</b></td><td class="na">1,580위안</td></tr><tr data-seat="2" class="on"><td><b>H/K 헤어핀</b></td><td>T14 헤어핀 (1.2km 직선 끝)</td><td><b>33.6만</b></td><td><b>39.0만</b></td><td><b>38.5만</b></td><td><b>38.0만</b></td><td class="na">1,680위안</td></tr><tr data-seat="3" class=""><td><b>B 1번코너</b></td><td>T1~3 달팽이 코너 · 피트 출구</td><td><b>43.6만</b></td><td><b>50.0만</b></td><td><b>49.5만</b></td><td><b>48.0만</b></td><td class="na">2,180위안</td></tr><tr data-seat="4" class=""><td><b>A LOW</b></td><td>메인 스트레이트 하단 (1층)</td><td><b>51.6만</b></td><td><b>60.0만</b></td><td><b>59.5만</b></td><td><b>57.0만</b></td><td class="na">2,580위안</td></tr><tr data-seat="5" class=""><td><b>A HIGH</b></td><td>메인 스트레이트 상단 (2층)</td><td><b>65.6만</b></td><td><b>81.5만</b></td><td><b>81.5만</b></td><td><b>72.0만</b></td><td class="na">3,280위안</td></tr></tbody>
     </table>
   </div>
-  <p class="calc-note">공식홈: Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상 · F1 Tickets: 2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매 · P1 Travel: 2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매</p>
+  <p class="calc-note">공식홈: Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상 · F1 Tickets: 2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매 · P1 Travel: 2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매 · 마이리얼트립: 마이리얼트립 3일권 기준(공급사·환율 변동 · 좌석 지정 불가·구역 내 랜덤 배정 · 여권 안면인식 등록 필수)</p>
   <p class="calc-note">가격은 2027년 4월 F1 주간 조회 기준이며, 2027 상하이 티켓 정가는 아직 공개되지 않아 2026년 공식가를 기준으로 표시합니다. 항공·숙소는 변동됩니다.</p>
 </section>
         </div>
@@ -1466,7 +1471,7 @@ body.nba-mode .mtot{display:none}
   </div>
     <div class="bookgrp">
     <h4>티켓 <em>3일권 · 2027</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.juss-sports.com/" target="_blank" rel="noopener sponsored" data-aff="juss">Juss Sports (주최)<span class="mono">12월 오픈 예상 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a></div>
+    <div class="btnrow"><a class="btn primary" href="https://www.juss-sports.com/" target="_blank" rel="noopener sponsored" data-aff="juss">Juss Sports (주최)<span class="mono">12월 오픈 예상 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a><a class="btn" href="https://www.myrealtrip.com/offers/search?keyword=%EC%83%81%ED%95%98%EC%9D%B4%20F1" target="_blank" rel="noopener sponsored" data-aff="myrealtrip">마이리얼트립<span class="mono">한국어 예약 · 3일권 ↗</span></a></div>
   </div>
     <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
   </div>
@@ -1511,7 +1516,7 @@ body.nba-mode .mtot{display:none}
         </div>
         <div class="field">
           <label for="sel-shanghai-plat">티켓 구매처</label>
-          <select id="sel-shanghai-plat"><option value="official">공식홈 · Juss Sports</option><option value="f1tickets">F1 Tickets (공식 스토어)</option><option value="p1travel">P1 Travel (공식 리셀러)</option></select>
+          <select id="sel-shanghai-plat"><option value="official">공식홈 · Juss Sports</option><option value="f1tickets">F1 Tickets (공식 스토어)</option><option value="p1travel">P1 Travel (공식 리셀러)</option><option value="myrealtrip">마이리얼트립 (한국어 예약)</option></select>
         </div>
         <div class="field">
           <label for="sel-shanghai-seat">좌석 등급</label>
@@ -1673,7 +1678,7 @@ body.nba-mode .mtot{display:none}
     <figcaption class="seatcap">그랜드스탠드 C · 성인 48,400엔 / U23 24,200엔 · 2번 코너~S커브, 전광판 O</figcaption>
   </figure>
   <div class="specs"><div class="spec"><div class="spec-k">관전 구간</div><div class="spec-v">2번 코너 ~ S커브 진입 (Upper/Mid/Low)</div></div><div class="spec"><div class="spec-k">지붕 · 전광판</div><div class="spec-v">지붕 없음 · 전광판 있음</div></div><div class="spec"><div class="spec-k">핵심 포인트</div><div class="spec-v">고속 방향 전환 · S커브 연속 뷰</div></div><div class="spec"><div class="spec-k">체크 팁</div><div class="spec-v">상단 열이 시야 넓고 팬존 도보 15분</div></div></div>
-  <div class="seatprice"><span>공식 U23 <b>230,000원</b></span><span>공식 일반 <b>460,000원</b></span><span>F1 Tickets <b>520,231원</b></span><span>P1 Travel <b>587,000원</b></span><span>현지가 성인 48,400엔 / U23 24,200엔</span></div>
+  <div class="seatprice"><span>공식 U23 <b>230,000원</b></span><span>공식 일반 <b>460,000원</b></span><span>F1 Tickets <b>520,231원</b></span><span>P1 Travel <b>587,000원</b></span><span>마이리얼트립 <b>490,000원</b></span><span>현지가 성인 48,400엔 / U23 24,200엔</span></div>
   <div class="seatwarn"></div>
 </section>
           
@@ -1684,11 +1689,11 @@ body.nba-mode .mtot{display:none}
   </div>
   <div class="tablescroll">
     <table class="ptable">
-      <thead><tr><th>좌석</th><th>구간</th><th>U23</th><th>일반</th><th>F1 Tickets</th><th>P1 Travel</th><th>현지가</th></tr></thead>
-      <tbody><tr data-seat="0" class=""><td><b>West Area</b></td><td>스푼 커브 · 서쪽 자유석 (T10~17)</td><td><b>10.5만</b></td><td><b>21.0만</b></td><td><b>23.7만</b></td><td><b>22.0만</b></td><td class="na">성인 22,000엔 / U23 11,000엔</td></tr><tr data-seat="1" class="on"><td><b>C석</b></td><td>2번 코너 ~ S커브 진입 (Upper/Mid/Low)</td><td><b>23.0만</b></td><td><b>46.0만</b></td><td class="na">매진</td><td><b>58.7만</b></td><td class="na">성인 48,400엔 / U23 24,200엔</td></tr><tr data-seat="2" class=""><td><b>B1</b></td><td>1~2번 코너 바깥쪽 (B1)</td><td><b>35.8만</b></td><td><b>71.6만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td class="na">성인 75,400엔 / U23 37,700엔</td></tr><tr data-seat="3" class=""><td><b>V1</b></td><td>메인 스트레이트 피트 맞은편 (V1)</td><td><b>53.2만</b></td><td><b>106.4만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td class="na">성인 112,000엔 / U23 56,000엔</td></tr><tr data-seat="4" class=""><td><b>V2</b></td><td>메인 스트레이트 상단 (V2)</td><td><b>114.0만</b></td><td><b>114.0만</b></td><td><b>133.2만</b></td><td><b>114.0만</b></td><td class="na">120,000엔 (U23·성인 공통)</td></tr></tbody>
+      <thead><tr><th>좌석</th><th>구간</th><th>U23</th><th>일반</th><th>F1 Tickets</th><th>P1 Travel</th><th>마이리얼트립</th><th>현지가</th></tr></thead>
+      <tbody><tr data-seat="0" class=""><td><b>West Area</b></td><td>스푼 커브 · 서쪽 자유석 (T10~17)</td><td><b>10.5만</b></td><td><b>21.0만</b></td><td><b>23.7만</b></td><td><b>22.0만</b></td><td><b>21.3만</b></td><td class="na">성인 22,000엔 / U23 11,000엔</td></tr><tr data-seat="1" class="on"><td><b>C석</b></td><td>2번 코너 ~ S커브 진입 (Upper/Mid/Low)</td><td><b>23.0만</b></td><td><b>46.0만</b></td><td class="na">매진</td><td><b>58.7만</b></td><td><b>49.0만</b></td><td class="na">성인 48,400엔 / U23 24,200엔</td></tr><tr data-seat="2" class=""><td><b>B1</b></td><td>1~2번 코너 바깥쪽 (B1)</td><td><b>35.8만</b></td><td><b>71.6만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td><b>76.0만</b></td><td class="na">성인 75,400엔 / U23 37,700엔</td></tr><tr data-seat="3" class=""><td><b>V1</b></td><td>메인 스트레이트 피트 맞은편 (V1)</td><td><b>53.2만</b></td><td><b>106.4만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td><b>112.0만</b></td><td class="na">성인 112,000엔 / U23 56,000엔</td></tr><tr data-seat="4" class=""><td><b>V2</b></td><td>메인 스트레이트 상단 (V2)</td><td><b>114.0만</b></td><td><b>114.0만</b></td><td><b>133.2만</b></td><td><b>114.0만</b></td><td><b>128.0만</b></td><td class="na">120,000엔 (U23·성인 공통)</td></tr></tbody>
     </table>
   </div>
-  <p class="calc-note">공식 U23: 스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · 현장 연령 확인 · V2 제외 · 공식 일반: 스즈카 공식홈 성인 정가 · U23 할인 미적용 · V2는 공통가 · F1 Tickets: F1 Tickets 실사가 · C·B1·V1은 현재 매진 · P1 Travel: P1 Travel 실사가 · 부킹피 포함 · V2 미판매</p>
+  <p class="calc-note">공식 U23: 스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · 현장 연령 확인 · V2 제외 · 공식 일반: 스즈카 공식홈 성인 정가 · U23 할인 미적용 · V2는 공통가 · F1 Tickets: F1 Tickets 실사가 · C·B1·V1은 현재 매진 · P1 Travel: P1 Travel 실사가 · 부킹피 포함 · V2 미판매 · 마이리얼트립: 마이리얼트립 3일권 기준(West 21.3만~ · 성인 동일가 · 구역 내 랜덤 배정 · 72시간 전 e바우처 발송)</p>
   <p class="calc-note">2027 스즈카 공식홈 가격은 U23 할인 적용가이며, 현장에서 연령 확인(학생증·여권)을 요구할 수 있습니다. 해외 플랫폼 가격은 성인 기준으로 U23 할인이 적용되지 않습니다. 현지 교통비는 사용자 메모(2026-12-06) 기준 1인 추정액입니다.</p>
 </section>
         </div>
@@ -1740,7 +1745,7 @@ body.nba-mode .mtot{display:none}
   </div>
     <div class="bookgrp">
     <h4>티켓 <em>2027 · 스프린트 주말</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.suzukacircuit.jp/" target="_blank" rel="noopener sponsored" data-aff="suzuka">스즈카 공식홈<span class="mono">U23 반값 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a></div>
+    <div class="btnrow"><a class="btn primary" href="https://www.suzukacircuit.jp/" target="_blank" rel="noopener sponsored" data-aff="suzuka">스즈카 공식홈<span class="mono">U23 반값 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a><a class="btn" href="https://www.myrealtrip.com/offers/search?keyword=%EC%8A%A4%EC%A6%88%EC%B9%B4%20F1" target="_blank" rel="noopener sponsored" data-aff="myrealtrip">마이리얼트립<span class="mono">한국어 예약 · 3일권 ↗</span></a></div>
   </div>
     <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
   </div>
@@ -1785,7 +1790,7 @@ body.nba-mode .mtot{display:none}
         </div>
         <div class="field">
           <label for="sel-suzuka-plat">티켓 구매처</label>
-          <select id="sel-suzuka-plat"><option value="official_u23">공식홈 · U23 할인 (50%)</option><option value="official_adult">공식홈 · 일반 (성인 정가)</option><option value="f1tickets">F1 Tickets (공식 스토어)</option><option value="p1travel">P1 Travel (공식 리셀러)</option></select>
+          <select id="sel-suzuka-plat"><option value="official_u23">공식홈 · U23 할인 (50%)</option><option value="official_adult">공식홈 · 일반 (성인 정가)</option><option value="f1tickets">F1 Tickets (공식 스토어)</option><option value="p1travel">P1 Travel (공식 리셀러)</option><option value="myrealtrip">마이리얼트립 (한국어 예약)</option></select>
         </div>
         <div class="field">
           <label for="sel-suzuka-seat">좌석 등급</label>
@@ -1830,7 +1835,7 @@ body.nba-mode .mtot{display:none}
   </div>
   <div class="gfacts"><div class="fact"><div class="fact-k">시즌</div><div class="fact-v">2026/27 · 4–5월</div></div><div class="fact"><div class="fact-k">홈구장</div><div class="fact-v">에미레이츠 · 60,704석</div></div><div class="fact"><div class="fact-k">접근</div><div class="fact-v">피카딜리 라인 아스날역</div></div><div class="fact"><div class="fact-k">티켓</div><div class="fact-v">Cannon £32 + Ballot</div></div></div>
 </header>
-<p class="gintro">런던에서 가장 싸게 아스날을 보는 방법은 직항이 아니라 멤버십이다. £32짜리 Cannon으로 발롯에 들어가고, 떨어지면 Ticket Exchange에 줄을 서는 쪽이 P1 Travel보다 3~4배 싸다.</p>
+<p class="gintro">런던에서 가장 싸게 아스날을 보는 방법은 직항이 아니라 멤버십이다. £32짜리 Cannon으로 발롯에 들어가고, 떨어지면 Ticket Exchange에 줄을 서는 쪽이 리셀 3사보다 3~4배 싸다.</p>
   
 <div class="gactions" data-guidebar="arsenal">
   <button class="btn primary" type="button" data-save-guide="arsenal">📌 내 일정에 저장</button>
@@ -1937,7 +1942,7 @@ body.nba-mode .mtot{display:none}
     <figcaption class="seatcap">East/West Upper 중앙 (블록 91·112·134) · 전술·벤치까지 중계급 시야</figcaption>
   </figure>
   <div class="specs"><div class="spec"><div class="spec-k">관전 구간</div><div class="spec-v">터치라인 2층 앞열 (블록 91·112·134)</div></div><div class="spec"><div class="spec-k">지붕 · 전광판</div><div class="spec-v">완전 지붕 · 레그룸 넓음</div></div><div class="spec"><div class="spec-k">핵심 포인트</div><div class="spec-v">경기장 전체 전술·감독 벤치 한눈에</div></div><div class="spec"><div class="spec-k">체크 팁</div><div class="spec-v">첫 직관에 가장 실패 없는 밸런스</div></div></div>
-  <div class="seatprice"><span>Cannon <b>210,000원</b></span><span>Red <b>275,000원</b></span><span>P1 Travel <b>640,000원</b></span><span>현지가 멤버십 £32~36 + 정가</span></div>
+  <div class="seatprice"><span>Cannon <b>210,000원</b></span><span>Red <b>275,000원</b></span><span>라이브풋볼 <b>380,000원</b></span><span>풋볼티켓넷 <b>360,000원</b></span><span>스텁허브 <b>490,000원</b></span><span>현지가 멤버십 £32~36 + 정가</span></div>
   <div class="seatwarn"></div>
 </section>
           
@@ -1948,12 +1953,12 @@ body.nba-mode .mtot{display:none}
   </div>
   <div class="tablescroll">
     <table class="ptable">
-      <thead><tr><th>좌석</th><th>구간</th><th>Cannon</th><th>Red</th><th>P1 Travel</th></tr></thead>
-      <tbody><tr data-seat="0" class=""><td><b>North Bank</b></td><td>북쪽 골대 뒤 1층 (블록 4~13)</td><td><b>14.5만</b></td><td><b>19.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="1" class=""><td><b>Clock End</b></td><td>남쪽 시계탑 골대 뒤 (블록 23~28)</td><td><b>14.5만</b></td><td><b>19.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="2" class="on"><td><b>East/West 상단</b></td><td>터치라인 2층 앞열 (블록 91·112·134)</td><td><b>21.0만</b></td><td><b>27.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="3" class=""><td><b>Club Level</b></td><td>1.5층 VIP 링 (블록 B41~B84)</td><td><b>80.0만</b></td><td><b>80.0만</b></td><td><b>79.0만</b></td></tr></tbody>
+      <thead><tr><th>좌석</th><th>구간</th><th>Cannon</th><th>Red</th><th>라이브풋볼</th><th>풋볼티켓넷</th><th>스텁허브</th></tr></thead>
+      <tbody><tr data-seat="0" class=""><td><b>North Bank</b></td><td>북쪽 골대 뒤 1층 (블록 4~13)</td><td><b>14.5만</b></td><td><b>19.5만</b></td><td><b>20.0만</b></td><td><b>21.0만</b></td><td><b>44.0만</b></td></tr><tr data-seat="1" class=""><td><b>Clock End</b></td><td>남쪽 시계탑 골대 뒤 (블록 23~28)</td><td><b>14.5만</b></td><td><b>19.5만</b></td><td><b>20.0만</b></td><td><b>21.0만</b></td><td><b>44.0만</b></td></tr><tr data-seat="2" class="on"><td><b>East/West 상단</b></td><td>터치라인 2층 앞열 (블록 91·112·134)</td><td><b>21.0만</b></td><td><b>27.5만</b></td><td><b>38.0만</b></td><td><b>36.0만</b></td><td><b>49.0만</b></td></tr><tr data-seat="3" class=""><td><b>Club Level</b></td><td>1.5층 VIP 링 (블록 B41~B84)</td><td><b>80.0만</b></td><td><b>80.0만</b></td><td><b>80.0만</b></td><td><b>72.0만</b></td><td><b>88.0만</b></td></tr></tbody>
     </table>
   </div>
-  <p class="calc-note">Cannon: 만 17~18세 Cannon 멤버십 £32(약 5.6만) + 경기별 청소년 정가 · 발롯 추첨 또는 Ticket Exchange · Red: 성인 Red 멤버십 £36(약 6.4만) + 성인 Cat A/B 정가 · 발롯 추첨 또는 Ticket Exchange · P1 Travel: P1 Travel 공식 호스피탈리티 €425–525 (빅매치 €1,075+) · 멤버십 없이 100% 확정</p>
-  <p class="calc-note">2026/27 시즌 4~5월 일정은 아직 확정되지 않아 예시 날짜로 계산합니다. 티켓 가격은 Cannon 멤버십과 경기 등급에 따라 달라지며, P1 Travel은 Club Level 호스피탈리티만 취급합니다.</p>
+  <p class="calc-note">Cannon: 만 17~18세 Cannon 멤버십 £32(약 5.6만) + 경기별 청소년 정가 · 발롯 추첨 또는 Ticket Exchange · Red: 성인 Red 멤버십 £36(약 6.4만) + 성인 Cat A/B 정가 · 발롯 추첨 또는 Ticket Exchange · 라이브풋볼: LiveFootballTickets 실사가(일반 EPL £109~ · 빅매치 £214~ · 4.7★ 후기) · 풋볼티켓넷: FootballTicketNet 실사가(일반석 €140~ · 상단 측면 €250 전후 · 비교적 저렴) · 스텁허브: StubHub 실사가(Shortside €295~ · Longside €328~ · 수수료 포함 비싼 편 · 비공식 리셀 주의)</p>
+  <p class="calc-note">2026/27 시즌 4~5월 일정은 아직 확정되지 않아 예시 날짜로 계산합니다. 티켓 가격은 Cannon 멤버십과 경기 등급에 따라 달라지며, 리셀 3사(라이브풋볼·풋볼티켓넷·스텁허브)는 구역 내 랜덤 배정이고 수수료가 붙습니다.</p>
 </section>
         </div>
       </div>
@@ -2004,7 +2009,7 @@ body.nba-mode .mtot{display:none}
   </div>
     <div class="bookgrp">
     <h4>티켓 <em>2026/27 · 홈경기</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.arsenal.com/tickets" target="_blank" rel="noopener sponsored" data-aff="arsenal">Arsenal 공식 티켓<span class="mono">Cannon + Ballot ↗</span></a><a class="btn" href="https://www.arsenal.com/membership" target="_blank" rel="noopener sponsored" data-aff="arsenal">Cannon 멤버십<span class="mono">£32 · 만 17~18세 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/football" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">Club Level 확정 ↗</span></a></div>
+    <div class="btnrow"><a class="btn primary" href="https://www.arsenal.com/tickets" target="_blank" rel="noopener sponsored" data-aff="arsenal">Arsenal 공식 티켓<span class="mono">Cannon + Ballot ↗</span></a><a class="btn" href="https://www.arsenal.com/membership" target="_blank" rel="noopener sponsored" data-aff="arsenal">Cannon 멤버십<span class="mono">£32 · 만 17~18세 ↗</span></a><a class="btn" href="https://www.livefootballtickets.com/" target="_blank" rel="noopener sponsored" data-aff="livefootball">라이브풋볼티켓<span class="mono">유명 · 20만~ ↗</span></a><a class="btn" href="https://www.footballticketnet.com/" target="_blank" rel="noopener sponsored" data-aff="footballticketnet">풋볼티켓넷<span class="mono">덜 알려짐 · 저렴 ↗</span></a><a class="btn" href="https://www.stubhub.com/" target="_blank" rel="noopener sponsored" data-aff="stubhub">스텁허브<span class="mono">수수료 높음 ↗</span></a></div>
   </div>
     <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
   </div>
@@ -2015,7 +2020,7 @@ body.nba-mode .mtot{display:none}
     <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
     <span class="hint">현장에서 바로 쓰는 것들</span>
   </div>
-  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">Cannon £32가 입장권</div><p class="tip-p">만 17~18세도 Cannon 가입 가능. 경기 4~6주 전 Ballot에 응모한다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">떨어지면 Ticket Exchange</div><p class="tip-p">시즌권자가 내놓은 표를 상시 대기. 당일에도 나오는 경우가 있다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">P1 Travel은 Club Level만</div><p class="tip-p">일반석은 팔지 않고 호스피탈리티만 판다. €425~525, 빅매치는 €1,075+.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">비공식 리셀은 입장 거부</div><p class="tip-p">StubHub·Viagogo 같은 스텁 리셀은 계정 정지·입장 거부 사례가 있다. 표값보다 위험이 크다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">아스날역은 경기 후 마비</div><p class="tip-p">피카딜리 라인 대신 Highbury &amp; Islington이나 Finsbury Park로 걸어 분산한다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">블록 20~22는 원정석</div><p class="tip-p">Clock End에서도 그 구역은 피해서 예매. 응원석에 앉으면 곤란해진다.</p></div></div>
+  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">Cannon £32가 입장권</div><p class="tip-p">만 17~18세도 Cannon 가입 가능. 경기 4~6주 전 Ballot에 응모한다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">떨어지면 Ticket Exchange</div><p class="tip-p">시즌권자가 내놓은 표를 상시 대기. 당일에도 나오는 경우가 있다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">리셀 3사는 가격순</div><p class="tip-p">라이브풋볼티켓이 가장 싸고(노스뱅크 20만·클럽레벨 80만) 풋볼티켓넷은 상단이 더 싸다(36만). 스텁허브는 수수료 포함 2배 이상.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">비공식 리셀은 입장 거부</div><p class="tip-p">리셀 3사 모두 비공식이다. 스텁허브는 계정 정지·입장 거부 사례가 있으니 표값보다 위험을 보고 고른다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">아스날역은 경기 후 마비</div><p class="tip-p">피카딜리 라인 대신 Highbury &amp; Islington이나 Finsbury Park로 걸어 분산한다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">블록 20~22는 원정석</div><p class="tip-p">Clock End에서도 그 구역은 피해서 예매. 응원석에 앉으면 곤란해진다.</p></div></div>
 </section>
           <p class="calchint">💡 총경비 계산기는 오른쪽 칼럼에 항상 떠 있어, 입력하는 동안 바로 반영됩니다.</p>
         </div>
@@ -2049,7 +2054,7 @@ body.nba-mode .mtot{display:none}
         </div>
         <div class="field">
           <label for="sel-arsenal-plat">티켓 구매처</label>
-          <select id="sel-arsenal-plat"><option value="official_cannon">공식홈 · Cannon 멤버십 (만 17~18세)</option><option value="official_red">공식홈 · Red 멤버십 (성인)</option><option value="p1travel">P1 Travel (공식 호스피탈리티)</option></select>
+          <select id="sel-arsenal-plat"><option value="official_cannon">공식홈 · Cannon 멤버십 (만 17~18세)</option><option value="official_red">공식홈 · Red 멤버십 (성인)</option><option value="livefootball">라이브풋볼티켓 (유명 · 가격 적당)</option><option value="footballticketnet">풋볼티켓넷 (덜 알려짐 · 저렴한 편)</option><option value="stubhub">스텁허브 (제일 유명 · 수수료 높음)</option></select>
         </div>
         <div class="field">
           <label for="sel-arsenal-seat">좌석 등급</label>
@@ -2200,7 +2205,7 @@ body.nba-mode .mtot{display:none}
       <div class="slabel"><i></i>내 저장 · 일정 결합 <em>/ MY PLAN</em></div>
       <h2>공식 동선 + 내 일정</h2>
       <p>저장한 가이드를 베이스로 공항 → 숙소 → 경기장 동선이 자동 배치됩니다. 관광·맛집·쇼핑을 끼워 넣고 순서를 바꾸면
-        직관 + 개인일정 <b>통합 총경비</b>까지 다시 계산됩니다.</p>
+        직관 + 개인일정 <b>통합 총경비</b>가 인원수에 맞춰 다시 계산됩니다.</p>
     </div>
   </div>
   <div class="planner">
@@ -2208,7 +2213,7 @@ body.nba-mode .mtot{display:none}
       <section class="card">
         <div class="card-head">
           <span class="slabel"><i></i>일정 결합 빌더 <em>/ MERGER</em></span>
-          <span class="hint">1인 · 가이드 기본값 기준</span>
+          <span class="hint">인원 · 가이드 기본값 기준</span>
         </div>
         <div class="mgbar">
           <div class="field wide">
@@ -2222,6 +2227,10 @@ body.nba-mode .mtot{display:none}
           <div class="field">
             <label for="mgNights">체류일</label>
             <select id="mgNights"></select>
+          </div>
+          <div class="field">
+            <label for="mgPersons">인원수</label>
+            <select id="mgPersons" aria-label="인원수"></select>
           </div>
           <button class="btn primary mgcreate" type="button" id="mgCreate">➕ 일정 만들기</button>
         </div>
@@ -2359,7 +2368,7 @@ body.nba-mode .mtot{display:none}
 
 <div class="toast" id="mgToast" role="status" aria-live="polite"></div>
 
-<script>window.__GUIDES__ = [{"key": "shanghai", "nav": "상하이", "cardName": "상하이 F1 그랑프리", "dates": "2027.04.16 – 04.18", "sport": "f1", "sportLabel": "F1 · CHN", "flag": "🇨🇳", "seats": [{"short": "C/F/J 잔디", "name": "C/F/J 잔디 3일", "local": "480위안", "price": 96000, "prices": {"official": 96000, "f1tickets": 96000, "p1travel": 96000}, "unavailable": ["f1tickets", "p1travel"], "img": "assets/sh_grass.jpg", "caption": "잔디석(C/F/J) · 지붕·전광판 없음, 돗자리/방석 추천", "spec": {"zone": "C/F/J 잔디 언덕 구역", "facility": "지붕 없음 · 전광판 없음", "action": "가성비 최강 · 자유롭게 이동", "tip": "돗자리·접이식 방석 필수, 현지 전용"}}, {"short": "E석", "name": "E 그랜드스탠드 3일", "local": "1,580위안", "price": 316000, "prices": {"official": 316000, "f1tickets": 340000, "p1travel": 311000}, "img": "assets/sh_e.jpg", "caption": "그랜드스탠드 E · T11~13 코너 콤플렉스 & 백스트레이트 진입", "spec": {"zone": "T11~13 코너 & 백스트레이트", "facility": "지붕 없음 · 전광판 있음", "action": "고속 탈출 & 직선 가속 구간", "tip": "셔틀 동선 필요, 모자·선크림 필수"}}, {"short": "H/K 헤어핀", "name": "H/K 헤어핀 3일", "local": "1,680위안", "price": 336000, "prices": {"official": 336000, "f1tickets": 390000, "p1travel": 385000}, "img": "assets/sh_hk.jpg", "caption": "그랜드스탠드 H/K · 1.2km 직선 끝 T14 헤어핀 최대 추월존 (지붕 있음)", "spec": {"zone": "T14 헤어핀 (1.2km 직선 끝)", "facility": "지붕 있음 · 대형 전광판", "action": "DRS 풀브레이킹 최다 추월존", "tip": "그늘 쾌적 · 가성비 1순위로 조기 매진"}}, {"short": "B 1번코너", "name": "B 1번코너 3일", "local": "2,180위안", "price": 436000, "prices": {"official": 436000, "f1tickets": 500000, "p1travel": 495000}, "img": "assets/sh_b.jpg", "caption": "그랜드스탠드 B · T1~3 달팽이 코너 시야", "spec": {"zone": "T1~3 달팽이 코너 · 피트 출구", "facility": "지붕 없음 · 대형 전광판", "action": "스타트 직후 1번 코너 접전", "tip": "피트아웃 합류와 코너링 연속 시야"}}, {"short": "A LOW", "name": "A LOW 3일", "local": "2,580위안", "price": 516000, "prices": {"official": 516000, "f1tickets": 600000, "p1travel": 595000}, "img": "assets/sh_a_low.jpg", "caption": "그랜드스탠드 A 하단 · 스타트/피니시·피트레인 초근접 (부분 지붕)", "spec": {"zone": "메인 스트레이트 하단 (1층)", "facility": "부분 지붕 · 전광판 정면", "action": "피트스톱 · 그리드 정렬 초근접", "tip": "엔진음·피트 크루 작업이 코앞"}}, {"short": "A HIGH", "name": "A HIGH 3일", "local": "3,280위안", "price": 656000, "prices": {"official": 656000, "f1tickets": 815000, "p1travel": 815000}, "img": "assets/sh_a_high.jpg", "caption": "그랜드스탠드 A 상단 · 메인 스트레이트+1번코너 파노라마 (지붕 있음)", "spec": {"zone": "메인 스트레이트 상단 (2층)", "facility": "완전 지붕 · 전광판 정면", "action": "스타트/피니시 + T1~3 파노라마", "tip": "비·햇빛 완벽 차단, 가장 넓은 시야"}}], "hotels": [{"tier": "HOSTEL", "name": "WeFlow 호스텔 · 인민광장", "price": 50000, "img": "assets/hotel_sh_hostel.jpg", "caption": "캡슐형 도미토리 · 인민광장 도보권", "basis": "bed"}, {"tier": "3★", "name": "JI 호텔 인민광장점", "price": 100000, "img": "assets/hotel_sh_3star.jpg", "caption": "깔끔한 스탠다드 객실 · 지하철 2분", "basis": "room"}, {"tier": "4★", "name": "센트럴 호텔 상하이", "price": 130000, "img": "assets/hotel_central.jpg", "caption": "인민광장·난징동루 도보권 객실", "basis": "room"}, {"tier": "4★", "name": "인민광장 4성급", "price": 150000, "img": "assets/hotel_sh_4star.jpg", "caption": "외관·로비 라운지 · 그랑프리 주말 20~30% 상승 가능", "basis": "room"}], "calc": {"flightOptions": [{"name": "LCC 최저 · 청주 춘추/이스타", "price": 229000}, {"name": "LCC 인천 · 춘추/이스타", "price": 273000}, {"name": "FSC 중국 · 동방/남방항공", "price": 290000}, {"name": "FSC 국적 · 대한항공/아시아나", "price": 391000}], "dailySpend": 80000, "nightsDefault": 3, "nightsOptions": [2, 3, 4, 5], "flightNote": "청주 22.9만 / 인천 27.3만 / 동방 29만 / 대한항공 39.1만 (2027년 4월 F1 주간)", "platformNotes": {"official": "Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상", "f1tickets": "2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매", "p1travel": "2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매"}}, "platforms": [{"id": "official", "name": "공식홈 · Juss Sports", "short": "공식홈"}, {"id": "f1tickets", "name": "F1 Tickets (공식 스토어)", "short": "F1 Tickets"}, {"id": "p1travel", "name": "P1 Travel (공식 리셀러)", "short": "P1 Travel"}], "platformNotes": {"official": "Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상", "f1tickets": "2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매", "p1travel": "2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매"}, "defaultSeat": 2, "defaultHotel": 2, "anchors": {"airport": "푸동 국제공항 (PVG)", "hub": "인민광장", "stay": "센트럴 호텔 (4성)", "venue": "상하이 인터내셔널 서킷"}, "cost": {"flight": 229000, "stay": 390000, "ticket": 336000, "daily": 320000, "total": 1275000}, "startISO": "2027-04-16"}, {"key": "suzuka", "nav": "스즈카", "cardName": "스즈카 F1 그랑프리", "dates": "2027.04.09 – 04.11", "sport": "f1", "sportLabel": "F1 · JPN", "flag": "🇯🇵", "seats": [{"short": "West Area", "name": "West Area 자유석", "local": "성인 22,000엔 / U23 11,000엔", "price": 105000, "prices": {"official_u23": 105000, "official_adult": 210000, "f1tickets": 237067, "p1travel": 220000}, "img": "assets/sz_west.webp", "caption": "West Area (스푼 커브 등 자유석) · 성인 22,000엔 / U23 11,000엔 · 전광판 X", "spec": {"zone": "스푼 커브 · 서쪽 자유석 (T10~17)", "facility": "지붕 없음 · 전광판 없음", "action": "풀스피드 코너링 · 자유 이동", "tip": "아침 일찍 자리 선점 · 간이의자 필수"}}, {"short": "C석", "name": "그랜드스탠드 C", "local": "성인 48,400엔 / U23 24,200엔", "price": 230000, "prices": {"official_u23": 230000, "official_adult": 460000, "f1tickets": 520231, "p1travel": 587000}, "soldOut": ["f1tickets"], "img": "assets/sz_c.webp", "caption": "그랜드스탠드 C · 성인 48,400엔 / U23 24,200엔 · 2번 코너~S커브, 전광판 O", "spec": {"zone": "2번 코너 ~ S커브 진입 (Upper/Mid/Low)", "facility": "지붕 없음 · 전광판 있음", "action": "고속 방향 전환 · S커브 연속 뷰", "tip": "상단 열이 시야 넓고 팬존 도보 15분"}}, {"short": "B1", "name": "그랜드스탠드 B1", "local": "성인 75,400엔 / U23 37,700엔", "price": 358000, "prices": {"official_u23": 358000, "official_adult": 716000, "f1tickets": 716470, "p1travel": 1330000}, "soldOut": ["f1tickets"], "img": "assets/sz_b1.webp", "caption": "그랜드스탠드 B1 · 성인 75,400엔 / U23 37,700엔 · 1~2번 코너 추월존", "spec": {"zone": "1~2번 코너 바깥쪽 (B1)", "facility": "지붕 없음 · 대형 전광판", "action": "메인 직선 끝 풀브레이킹 추월", "tip": "T1~T2 가장 치열한 승부처"}}, {"short": "V1", "name": "그랜드스탠드 V1", "local": "성인 112,000엔 / U23 56,000엔", "price": 532000, "prices": {"official_u23": 532000, "official_adult": 1064000, "f1tickets": 1112899, "p1travel": 1330000}, "soldOut": ["f1tickets"], "img": "assets/sz_v1.webp", "caption": "그랜드스탠드 V1-2 · 성인 112,000엔 / U23 56,000엔 · 스타트/피트/포디움 정면", "spec": {"zone": "메인 스트레이트 피트 맞은편 (V1)", "facility": "지붕 없음 · 대형 전광판", "action": "스타트 · 피트스톱 · 포디움 세리머니", "tip": "U23 반값이 적용되는 최고 인기석"}}, {"short": "V2", "name": "그랜드스탠드 V2 (전 연령 공통)", "local": "120,000엔 (U23·성인 공통)", "price": 1140000, "prices": {"official_u23": 1140000, "official_adult": 1140000, "f1tickets": 1331527, "p1travel": 1140000}, "img": "assets/sz_v2_pov.jpg", "caption": "그랜드스탠드 V2 상단 · U23 할인 없음 · 지붕 있음 (비 오는 주말의 답)", "spec": {"zone": "메인 스트레이트 상단 (V2)", "facility": "완전 지붕 · 대형 전광판", "action": "그리드 전체 + T1 + 피트레인 파노라마", "tip": "U23 할인 불가 · 유일하게 비를 피하는 메인석"}}], "hotels": [{"tier": "CAPSULE", "name": "나인아워 나고야역", "price": 100000, "img": "assets/hotel_jp_capsule.jpg", "caption": "1인 캡슐룸 · 방음 약함, 동행엔 비추천", "basis": "bed"}, {"tier": "BIZ", "name": "토요코인 나고야 메이에키", "price": 150000, "img": "assets/hotel_jp_biz_mid.jpg", "caption": "깔끔한 싱글/더블 · 나고야역 도보권", "basis": "room"}, {"tier": "BIZ+", "name": "도미인 프리미엄 나고야 사카에", "price": 200000, "img": "assets/hotel_jp_biz_high.jpg", "caption": "대욕장 · 야식 라멘 · F1 주간 15~25만", "basis": "room"}], "calc": {"flightOptions": [{"name": "LCC 최저 · 인천 피치/제주", "price": 258000}, {"name": "LCC 청주/김포 · 에어로케이/진에어", "price": 275000}, {"name": "FSC 국적 · 대한항공 4월 최저", "price": 407000}, {"name": "FSC 주말 성수기 · 대한항공/아시아나", "price": 490000}], "dailySpend": 70000, "nightsDefault": 3, "nightsOptions": [2, 3, 4, 5], "flightNote": "인천 25.8만 / 청주·김포 27.5만 / 대한항공 40.7만 (F1 주말 45~55만대)", "transitDefault": 2, "transitNote": "현지 교통비는 나고야 숙소 ↔ 서킷 1인 기준 추정액입니다(킨테츠패스 4,900엔 ≈ 45,000원). 실제 운임·패스 가격·셔틀 운영에 따라 달라집니다.", "transitOptions": [{"short": "그랑프리호", "price": 80000, "fatigue": "하", "crowd": "상", "name": "나고야 → 스즈카이노 → 도보 20분", "line": "그랑프리호", "feat": "이노역까지 직통. 내려서 도보 20분.", "rec": "환승 없이 가장 편함"}, {"short": "히라타초 도보", "price": 45000, "fatigue": "상", "crowd": "하", "name": "나고야역 → 히라타초 → 도보 40분", "line": "킨테츠패스", "feat": "가장 빠름. 종점 히라타초에서 도보 40분.", "rec": "최저가 + 최단시간"}, {"short": "시로코 셔틀", "price": 45000, "fatigue": "중", "crowd": "중", "name": "나고야 → 시로코 → 셔틀버스", "line": "킨테츠패스", "feat": "시로코역에서 서킷 셔틀버스로 환승.", "rec": "걷기와 대기의 균형"}, {"short": "쓰 RYDE", "price": 70000, "fatigue": "하", "crowd": "하", "name": "나고야 → 쓰 → 스즈카서킷이노 → 도보 17분", "line": "RYDE PASS 승차권 구매", "feat": "쓰에서 이세철도로 이노역. 도보 17분.", "rec": "인파 적고 편함 · 준비 필요"}], "platformNotes": {"official_u23": "스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · 현장 연령 확인 · V2 제외", "official_adult": "스즈카 공식홈 성인 정가 · U23 할인 미적용 · V2는 공통가", "f1tickets": "F1 Tickets 실사가 · C·B1·V1은 현재 매진", "p1travel": "P1 Travel 실사가 · 부킹피 포함 · V2 미판매"}}, "platforms": [{"id": "official_u23", "name": "공식홈 · U23 할인 (50%)", "short": "공식 U23"}, {"id": "official_adult", "name": "공식홈 · 일반 (성인 정가)", "short": "공식 일반"}, {"id": "f1tickets", "name": "F1 Tickets (공식 스토어)", "short": "F1 Tickets"}, {"id": "p1travel", "name": "P1 Travel (공식 리셀러)", "short": "P1 Travel"}], "platformNotes": {"official_u23": "스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · 현장 연령 확인 · V2 제외", "official_adult": "스즈카 공식홈 성인 정가 · U23 할인 미적용 · V2는 공통가", "f1tickets": "F1 Tickets 실사가 · C·B1·V1은 현재 매진", "p1travel": "P1 Travel 실사가 · 부킹피 포함 · V2 미판매"}, "defaultSeat": 1, "defaultHotel": 1, "anchors": {"airport": "주부 센트레아 공항 (NGO)", "hub": "나고야역", "stay": "", "venue": "스즈카 서킷"}, "cost": {"flight": 258000, "stay": 450000, "ticket": 230000, "daily": 325000, "total": 1263000}, "startISO": "2027-04-09"}, {"key": "arsenal", "nav": "아스날", "cardName": "런던 아스날 직관", "dates": "2026/27 시즌 · 4–5월", "sport": "epl", "sportLabel": "EPL · ENG", "flag": "🇬🇧", "seats": [{"short": "North Bank", "name": "North Bank 하단", "local": "멤버십 £32~36 + 정가", "price": 145000, "prices": {"official_cannon": 145000, "official_red": 195000, "p1travel": 640000}, "warn": {"p1travel": "P1 Travel은 Club Level 호스피탈리티만 판매합니다. 표시 금액은 가장 가까운 상품(Club Level) 기준입니다."}, "img": "assets/ars_north_bank.jpg", "caption": "North Bank Lower (블록 4~13) · 아스날 최고 응원 성지, 후반 공격 방향", "spec": {"zone": "북쪽 골대 뒤 1층 (블록 4~13)", "facility": "지붕 99% 커버 · 스탠딩 구역", "action": "가장 뜨거운 홈 응원 · 후반전 공격", "tip": "10열 이상이 반대편 골대까지 보기 좋다"}}, {"short": "Clock End", "name": "Clock End 하단", "local": "멤버십 £32~36 + 정가", "price": 145000, "prices": {"official_cannon": 145000, "official_red": 195000, "p1travel": 640000}, "warn": {"p1travel": "P1 Travel은 Club Level 호스피탈리티만 판매합니다. 표시 금액은 가장 가까운 상품(Club Level) 기준입니다."}, "img": "assets/ars_clock_end.jpg", "caption": "Clock End Lower (블록 23~28) · 시계탑 아래 라이선스 스탠딩 열기", "spec": {"zone": "남쪽 시계탑 골대 뒤 (블록 23~28)", "facility": "세이프 스탠딩 · Ashburton Army", "action": "드럼·응원가 중심지 · 역동적 뷰", "tip": "블록 20~22는 원정석이므로 제외"}}, {"short": "East/West 상단", "name": "East/West Upper 중앙", "local": "멤버십 £32~36 + 정가", "price": 210000, "prices": {"official_cannon": 210000, "official_red": 275000, "p1travel": 640000}, "warn": {"p1travel": "P1 Travel은 Club Level 호스피탈리티만 판매합니다. 표시 금액은 가장 가까운 상품(Club Level) 기준입니다."}, "img": "assets/ars_upper_east.jpg", "caption": "East/West Upper 중앙 (블록 91·112·134) · 전술·벤치까지 중계급 시야", "spec": {"zone": "터치라인 2층 앞열 (블록 91·112·134)", "facility": "완전 지붕 · 레그룸 넓음", "action": "경기장 전체 전술·감독 벤치 한눈에", "tip": "첫 직관에 가장 실패 없는 밸런스"}}, {"short": "Club Level", "name": "Club Level 1.5층", "local": "호스피탈리티", "price": 800000, "prices": {"official_cannon": 800000, "official_red": 800000, "p1travel": 790000}, "img": "assets/ars_club_level.jpg", "caption": "Club Level (블록 B41~B84) · 라운지·식음료·구장 투어 포함 패키지", "spec": {"zone": "1.5층 VIP 링 (블록 B41~B84)", "facility": "패딩 좌석 · 라운지·음료·투어", "action": "추첨 없이 100% 확정 · 완벽한 높이", "tip": "빅6 경기는 P1 기준 €1,075(162만원)까지 오른다"}}], "hotels": [{"tier": "HOSTEL", "name": "카바나스 세인트판크라스", "price": 100000, "img": "assets/hotel_uk_hostel.jpg", "caption": "킹스크로스 도보 3분 · 가성비 호스텔", "basis": "bed"}, {"tier": "3★", "name": "Point A 킹스크로스", "price": 170000, "img": "assets/hotel_uk_3star.jpg", "caption": "깔끔한 비즈니스 콤팩트룸 · 역 도보 5분", "basis": "room"}, {"tier": "4★", "name": "크라운 플라자 킹스크로스", "price": 300000, "img": "assets/hotel_uk_4star.jpg", "caption": "넉넉한 4성급 객실 · 조식 포함 요금 확인", "basis": "room"}], "calc": {"flightOptions": [{"name": "경유 최저 · 중국남방항공", "price": 720000}, {"name": "경유 평균 · 에어차이나/동방/LOT", "price": 860000}, {"name": "직항 특가 · 버진애틀랜틱/아시아나", "price": 1360000}, {"name": "직항 국적 · 대한항공", "price": 1460000}], "dailySpend": 95000, "nightsDefault": 4, "nightsOptions": [3, 4, 5, 6], "flightNote": "중국남방 경유 72만~ / 직항 136~146만 (3월·비수기 최저)", "platformNotes": {"official_cannon": "만 17~18세 Cannon 멤버십 £32(약 5.6만) + 경기별 청소년 정가 · 발롯 추첨 또는 Ticket Exchange", "official_red": "성인 Red 멤버십 £36(약 6.4만) + 성인 Cat A/B 정가 · 발롯 추첨 또는 Ticket Exchange", "p1travel": "P1 Travel 공식 호스피탈리티 €425–525 (빅매치 €1,075+) · 멤버십 없이 100% 확정"}}, "platforms": [{"id": "official_cannon", "name": "공식홈 · Cannon 멤버십 (만 17~18세)", "short": "Cannon"}, {"id": "official_red", "name": "공식홈 · Red 멤버십 (성인)", "short": "Red"}, {"id": "p1travel", "name": "P1 Travel (공식 호스피탈리티)", "short": "P1 Travel"}], "platformNotes": {"official_cannon": "만 17~18세 Cannon 멤버십 £32(약 5.6만) + 경기별 청소년 정가 · 발롯 추첨 또는 Ticket Exchange", "official_red": "성인 Red 멤버십 £36(약 6.4만) + 성인 Cat A/B 정가 · 발롯 추첨 또는 Ticket Exchange", "p1travel": "P1 Travel 공식 호스피탈리티 €425–525 (빅매치 €1,075+) · 멤버십 없이 100% 확정"}, "defaultSeat": 2, "defaultHotel": 1, "anchors": {"airport": "런던 히드로 공항 (LHR)", "hub": "킹스크로스 / 세인트 판크라스", "stay": "킹스크로스 숙소", "venue": "에미레이츠 스타디움"}, "cost": {"flight": 720000, "stay": 680000, "ticket": 210000, "daily": 475000, "total": 2085000}, "startISO": "2027-04-15"}];
+<script>window.__GUIDES__ = [{"key": "shanghai", "nav": "상하이", "cardName": "상하이 F1 그랑프리", "dates": "2027.04.16 – 04.18", "sport": "f1", "sportLabel": "F1 · CHN", "flag": "🇨🇳", "seats": [{"short": "C/F/J 잔디", "name": "C/F/J 잔디 3일", "local": "480위안", "price": 96000, "prices": {"official": 96000, "f1tickets": 96000, "p1travel": 96000, "myrealtrip": 190000}, "unavailable": ["f1tickets", "p1travel"], "img": "assets/sh_grass.jpg", "caption": "잔디석(C/F/J) · 지붕·전광판 없음, 돗자리/방석 추천", "spec": {"zone": "C/F/J 잔디 언덕 구역", "facility": "지붕 없음 · 전광판 없음", "action": "가성비 최강 · 자유롭게 이동", "tip": "돗자리·접이식 방석 필수, 현지 전용"}}, {"short": "E석", "name": "E 그랜드스탠드 3일", "local": "1,580위안", "price": 316000, "prices": {"official": 316000, "f1tickets": 340000, "p1travel": 311000, "myrealtrip": 360000}, "img": "assets/sh_e.jpg", "caption": "그랜드스탠드 E · T11~13 코너 콤플렉스 & 백스트레이트 진입", "spec": {"zone": "T11~13 코너 & 백스트레이트", "facility": "지붕 없음 · 전광판 있음", "action": "고속 탈출 & 직선 가속 구간", "tip": "셔틀 동선 필요, 모자·선크림 필수"}}, {"short": "H/K 헤어핀", "name": "H/K 헤어핀 3일", "local": "1,680위안", "price": 336000, "prices": {"official": 336000, "f1tickets": 390000, "p1travel": 385000, "myrealtrip": 380000}, "img": "assets/sh_hk.jpg", "caption": "그랜드스탠드 H/K · 1.2km 직선 끝 T14 헤어핀 최대 추월존 (지붕 있음)", "spec": {"zone": "T14 헤어핀 (1.2km 직선 끝)", "facility": "지붕 있음 · 대형 전광판", "action": "DRS 풀브레이킹 최다 추월존", "tip": "그늘 쾌적 · 가성비 1순위로 조기 매진"}}, {"short": "B 1번코너", "name": "B 1번코너 3일", "local": "2,180위안", "price": 436000, "prices": {"official": 436000, "f1tickets": 500000, "p1travel": 495000, "myrealtrip": 480000}, "img": "assets/sh_b.jpg", "caption": "그랜드스탠드 B · T1~3 달팽이 코너 시야", "spec": {"zone": "T1~3 달팽이 코너 · 피트 출구", "facility": "지붕 없음 · 대형 전광판", "action": "스타트 직후 1번 코너 접전", "tip": "피트아웃 합류와 코너링 연속 시야"}}, {"short": "A LOW", "name": "A LOW 3일", "local": "2,580위안", "price": 516000, "prices": {"official": 516000, "f1tickets": 600000, "p1travel": 595000, "myrealtrip": 570000}, "img": "assets/sh_a_low.jpg", "caption": "그랜드스탠드 A 하단 · 스타트/피니시·피트레인 초근접 (부분 지붕)", "spec": {"zone": "메인 스트레이트 하단 (1층)", "facility": "부분 지붕 · 전광판 정면", "action": "피트스톱 · 그리드 정렬 초근접", "tip": "엔진음·피트 크루 작업이 코앞"}}, {"short": "A HIGH", "name": "A HIGH 3일", "local": "3,280위안", "price": 656000, "prices": {"official": 656000, "f1tickets": 815000, "p1travel": 815000, "myrealtrip": 720000}, "img": "assets/sh_a_high.jpg", "caption": "그랜드스탠드 A 상단 · 메인 스트레이트+1번코너 파노라마 (지붕 있음)", "spec": {"zone": "메인 스트레이트 상단 (2층)", "facility": "완전 지붕 · 전광판 정면", "action": "스타트/피니시 + T1~3 파노라마", "tip": "비·햇빛 완벽 차단, 가장 넓은 시야"}}], "hotels": [{"tier": "HOSTEL", "name": "WeFlow 호스텔 · 인민광장", "price": 50000, "img": "assets/hotel_sh_hostel.jpg", "caption": "캡슐형 도미토리 · 인민광장 도보권", "basis": "bed"}, {"tier": "3★", "name": "JI 호텔 인민광장점", "price": 100000, "img": "assets/hotel_sh_3star.jpg", "caption": "깔끔한 스탠다드 객실 · 지하철 2분", "basis": "room"}, {"tier": "4★", "name": "센트럴 호텔 상하이", "price": 130000, "img": "assets/hotel_central.jpg", "caption": "인민광장·난징동루 도보권 객실", "basis": "room"}, {"tier": "4★", "name": "인민광장 4성급", "price": 150000, "img": "assets/hotel_sh_4star.jpg", "caption": "외관·로비 라운지 · 그랑프리 주말 20~30% 상승 가능", "basis": "room"}], "calc": {"flightOptions": [{"name": "LCC 최저 · 청주 춘추/이스타", "price": 229000}, {"name": "LCC 인천 · 춘추/이스타", "price": 273000}, {"name": "FSC 중국 · 동방/남방항공", "price": 290000}, {"name": "FSC 국적 · 대한항공/아시아나", "price": 391000}], "dailySpend": 80000, "nightsDefault": 3, "nightsOptions": [2, 3, 4, 5], "flightNote": "청주 22.9만 / 인천 27.3만 / 동방 29만 / 대한항공 39.1만 (2027년 4월 F1 주간)", "platformNotes": {"official": "Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상", "f1tickets": "2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매", "p1travel": "2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매", "myrealtrip": "마이리얼트립 3일권 기준(공급사·환율 변동 · 좌석 지정 불가·구역 내 랜덤 배정 · 여권 안면인식 등록 필수)"}}, "platforms": [{"id": "official", "name": "공식홈 · Juss Sports", "short": "공식홈"}, {"id": "f1tickets", "name": "F1 Tickets (공식 스토어)", "short": "F1 Tickets"}, {"id": "p1travel", "name": "P1 Travel (공식 리셀러)", "short": "P1 Travel"}, {"id": "myrealtrip", "name": "마이리얼트립 (한국어 예약)", "short": "마이리얼트립"}], "platformNotes": {"official": "Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상", "f1tickets": "2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매", "p1travel": "2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매", "myrealtrip": "마이리얼트립 3일권 기준(공급사·환율 변동 · 좌석 지정 불가·구역 내 랜덤 배정 · 여권 안면인식 등록 필수)"}, "defaultSeat": 2, "defaultHotel": 2, "anchors": {"airport": "푸동 국제공항 (PVG)", "hub": "인민광장", "stay": "센트럴 호텔 (4성)", "venue": "상하이 인터내셔널 서킷"}, "cost": {"flight": 229000, "stay": 390000, "ticket": 336000, "daily": 320000, "total": 1275000}, "startISO": "2027-04-16"}, {"key": "suzuka", "nav": "스즈카", "cardName": "스즈카 F1 그랑프리", "dates": "2027.04.09 – 04.11", "sport": "f1", "sportLabel": "F1 · JPN", "flag": "🇯🇵", "seats": [{"short": "West Area", "name": "West Area 자유석", "local": "성인 22,000엔 / U23 11,000엔", "price": 105000, "prices": {"official_u23": 105000, "official_adult": 210000, "f1tickets": 237067, "p1travel": 220000, "myrealtrip": 213000}, "img": "assets/sz_west.webp", "caption": "West Area (스푼 커브 등 자유석) · 성인 22,000엔 / U23 11,000엔 · 전광판 X", "spec": {"zone": "스푼 커브 · 서쪽 자유석 (T10~17)", "facility": "지붕 없음 · 전광판 없음", "action": "풀스피드 코너링 · 자유 이동", "tip": "아침 일찍 자리 선점 · 간이의자 필수"}}, {"short": "C석", "name": "그랜드스탠드 C", "local": "성인 48,400엔 / U23 24,200엔", "price": 230000, "prices": {"official_u23": 230000, "official_adult": 460000, "f1tickets": 520231, "p1travel": 587000, "myrealtrip": 490000}, "soldOut": ["f1tickets"], "img": "assets/sz_c.webp", "caption": "그랜드스탠드 C · 성인 48,400엔 / U23 24,200엔 · 2번 코너~S커브, 전광판 O", "spec": {"zone": "2번 코너 ~ S커브 진입 (Upper/Mid/Low)", "facility": "지붕 없음 · 전광판 있음", "action": "고속 방향 전환 · S커브 연속 뷰", "tip": "상단 열이 시야 넓고 팬존 도보 15분"}}, {"short": "B1", "name": "그랜드스탠드 B1", "local": "성인 75,400엔 / U23 37,700엔", "price": 358000, "prices": {"official_u23": 358000, "official_adult": 716000, "f1tickets": 716470, "p1travel": 1330000, "myrealtrip": 760000}, "soldOut": ["f1tickets"], "img": "assets/sz_b1.webp", "caption": "그랜드스탠드 B1 · 성인 75,400엔 / U23 37,700엔 · 1~2번 코너 추월존", "spec": {"zone": "1~2번 코너 바깥쪽 (B1)", "facility": "지붕 없음 · 대형 전광판", "action": "메인 직선 끝 풀브레이킹 추월", "tip": "T1~T2 가장 치열한 승부처"}}, {"short": "V1", "name": "그랜드스탠드 V1", "local": "성인 112,000엔 / U23 56,000엔", "price": 532000, "prices": {"official_u23": 532000, "official_adult": 1064000, "f1tickets": 1112899, "p1travel": 1330000, "myrealtrip": 1120000}, "soldOut": ["f1tickets"], "img": "assets/sz_v1.webp", "caption": "그랜드스탠드 V1-2 · 성인 112,000엔 / U23 56,000엔 · 스타트/피트/포디움 정면", "spec": {"zone": "메인 스트레이트 피트 맞은편 (V1)", "facility": "지붕 없음 · 대형 전광판", "action": "스타트 · 피트스톱 · 포디움 세리머니", "tip": "U23 반값이 적용되는 최고 인기석"}}, {"short": "V2", "name": "그랜드스탠드 V2 (전 연령 공통)", "local": "120,000엔 (U23·성인 공통)", "price": 1140000, "prices": {"official_u23": 1140000, "official_adult": 1140000, "f1tickets": 1331527, "p1travel": 1140000, "myrealtrip": 1280000}, "img": "assets/sz_v2_pov.jpg", "caption": "그랜드스탠드 V2 상단 · U23 할인 없음 · 지붕 있음 (비 오는 주말의 답)", "spec": {"zone": "메인 스트레이트 상단 (V2)", "facility": "완전 지붕 · 대형 전광판", "action": "그리드 전체 + T1 + 피트레인 파노라마", "tip": "U23 할인 불가 · 유일하게 비를 피하는 메인석"}}], "hotels": [{"tier": "CAPSULE", "name": "나인아워 나고야역", "price": 100000, "img": "assets/hotel_jp_capsule.jpg", "caption": "1인 캡슐룸 · 방음 약함, 동행엔 비추천", "basis": "bed"}, {"tier": "BIZ", "name": "토요코인 나고야 메이에키", "price": 150000, "img": "assets/hotel_jp_biz_mid.jpg", "caption": "깔끔한 싱글/더블 · 나고야역 도보권", "basis": "room"}, {"tier": "BIZ+", "name": "도미인 프리미엄 나고야 사카에", "price": 200000, "img": "assets/hotel_jp_biz_high.jpg", "caption": "대욕장 · 야식 라멘 · F1 주간 15~25만", "basis": "room"}], "calc": {"flightOptions": [{"name": "LCC 최저 · 인천 피치/제주", "price": 258000}, {"name": "LCC 청주/김포 · 에어로케이/진에어", "price": 275000}, {"name": "FSC 국적 · 대한항공 4월 최저", "price": 407000}, {"name": "FSC 주말 성수기 · 대한항공/아시아나", "price": 490000}], "dailySpend": 70000, "nightsDefault": 3, "nightsOptions": [2, 3, 4, 5], "flightNote": "인천 25.8만 / 청주·김포 27.5만 / 대한항공 40.7만 (F1 주말 45~55만대)", "transitDefault": 2, "transitNote": "현지 교통비는 나고야 숙소 ↔ 서킷 1인 기준 추정액입니다(킨테츠패스 4,900엔 ≈ 45,000원). 실제 운임·패스 가격·셔틀 운영에 따라 달라집니다.", "transitOptions": [{"short": "그랑프리호", "price": 80000, "fatigue": "하", "crowd": "상", "name": "나고야 → 스즈카이노 → 도보 20분", "line": "그랑프리호", "feat": "이노역까지 직통. 내려서 도보 20분.", "rec": "환승 없이 가장 편함"}, {"short": "히라타초 도보", "price": 45000, "fatigue": "상", "crowd": "하", "name": "나고야역 → 히라타초 → 도보 40분", "line": "킨테츠패스", "feat": "가장 빠름. 종점 히라타초에서 도보 40분.", "rec": "최저가 + 최단시간"}, {"short": "시로코 셔틀", "price": 45000, "fatigue": "중", "crowd": "중", "name": "나고야 → 시로코 → 셔틀버스", "line": "킨테츠패스", "feat": "시로코역에서 서킷 셔틀버스로 환승.", "rec": "걷기와 대기의 균형"}, {"short": "쓰 RYDE", "price": 70000, "fatigue": "하", "crowd": "하", "name": "나고야 → 쓰 → 스즈카서킷이노 → 도보 17분", "line": "RYDE PASS 승차권 구매", "feat": "쓰에서 이세철도로 이노역. 도보 17분.", "rec": "인파 적고 편함 · 준비 필요"}], "platformNotes": {"official_u23": "스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · 현장 연령 확인 · V2 제외", "official_adult": "스즈카 공식홈 성인 정가 · U23 할인 미적용 · V2는 공통가", "f1tickets": "F1 Tickets 실사가 · C·B1·V1은 현재 매진", "p1travel": "P1 Travel 실사가 · 부킹피 포함 · V2 미판매", "myrealtrip": "마이리얼트립 3일권 기준(West 21.3만~ · 성인 동일가 · 구역 내 랜덤 배정 · 72시간 전 e바우처 발송)"}}, "platforms": [{"id": "official_u23", "name": "공식홈 · U23 할인 (50%)", "short": "공식 U23"}, {"id": "official_adult", "name": "공식홈 · 일반 (성인 정가)", "short": "공식 일반"}, {"id": "f1tickets", "name": "F1 Tickets (공식 스토어)", "short": "F1 Tickets"}, {"id": "p1travel", "name": "P1 Travel (공식 리셀러)", "short": "P1 Travel"}, {"id": "myrealtrip", "name": "마이리얼트립 (한국어 예약)", "short": "마이리얼트립"}], "platformNotes": {"official_u23": "스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · 현장 연령 확인 · V2 제외", "official_adult": "스즈카 공식홈 성인 정가 · U23 할인 미적용 · V2는 공통가", "f1tickets": "F1 Tickets 실사가 · C·B1·V1은 현재 매진", "p1travel": "P1 Travel 실사가 · 부킹피 포함 · V2 미판매", "myrealtrip": "마이리얼트립 3일권 기준(West 21.3만~ · 성인 동일가 · 구역 내 랜덤 배정 · 72시간 전 e바우처 발송)"}, "defaultSeat": 1, "defaultHotel": 1, "anchors": {"airport": "주부 센트레아 공항 (NGO)", "hub": "나고야역", "stay": "", "venue": "스즈카 서킷"}, "cost": {"flight": 258000, "stay": 450000, "ticket": 230000, "daily": 325000, "total": 1263000}, "startISO": "2027-04-09"}, {"key": "arsenal", "nav": "아스날", "cardName": "런던 아스날 직관", "dates": "2026/27 시즌 · 4–5월", "sport": "epl", "sportLabel": "EPL · ENG", "flag": "🇬🇧", "seats": [{"short": "North Bank", "name": "North Bank 하단", "local": "멤버십 £32~36 + 정가", "price": 145000, "prices": {"official_cannon": 145000, "official_red": 195000, "livefootball": 200000, "footballticketnet": 210000, "stubhub": 440000}, "img": "assets/ars_north_bank.jpg", "caption": "North Bank Lower (블록 4~13) · 아스날 최고 응원 성지, 후반 공격 방향", "spec": {"zone": "북쪽 골대 뒤 1층 (블록 4~13)", "facility": "지붕 99% 커버 · 스탠딩 구역", "action": "가장 뜨거운 홈 응원 · 후반전 공격", "tip": "10열 이상이 반대편 골대까지 보기 좋다"}}, {"short": "Clock End", "name": "Clock End 하단", "local": "멤버십 £32~36 + 정가", "price": 145000, "prices": {"official_cannon": 145000, "official_red": 195000, "livefootball": 200000, "footballticketnet": 210000, "stubhub": 440000}, "img": "assets/ars_clock_end.jpg", "caption": "Clock End Lower (블록 23~28) · 시계탑 아래 라이선스 스탠딩 열기", "spec": {"zone": "남쪽 시계탑 골대 뒤 (블록 23~28)", "facility": "세이프 스탠딩 · Ashburton Army", "action": "드럼·응원가 중심지 · 역동적 뷰", "tip": "블록 20~22는 원정석이므로 제외"}}, {"short": "East/West 상단", "name": "East/West Upper 중앙", "local": "멤버십 £32~36 + 정가", "price": 210000, "prices": {"official_cannon": 210000, "official_red": 275000, "livefootball": 380000, "footballticketnet": 360000, "stubhub": 490000}, "img": "assets/ars_upper_east.jpg", "caption": "East/West Upper 중앙 (블록 91·112·134) · 전술·벤치까지 중계급 시야", "spec": {"zone": "터치라인 2층 앞열 (블록 91·112·134)", "facility": "완전 지붕 · 레그룸 넓음", "action": "경기장 전체 전술·감독 벤치 한눈에", "tip": "첫 직관에 가장 실패 없는 밸런스"}}, {"short": "Club Level", "name": "Club Level 1.5층", "local": "호스피탈리티", "price": 800000, "prices": {"official_cannon": 800000, "official_red": 800000, "livefootball": 800000, "footballticketnet": 720000, "stubhub": 880000}, "img": "assets/ars_club_level.jpg", "caption": "Club Level (블록 B41~B84) · 라운지·식음료·구장 투어 포함 패키지", "spec": {"zone": "1.5층 VIP 링 (블록 B41~B84)", "facility": "패딩 좌석 · 라운지·음료·투어", "action": "추첨 없이 100% 확정 · 완벽한 높이", "tip": "빅6 경기는 스텁허브 기준 88만원대까지 오른다"}}], "hotels": [{"tier": "HOSTEL", "name": "카바나스 세인트판크라스", "price": 100000, "img": "assets/hotel_uk_hostel.jpg", "caption": "킹스크로스 도보 3분 · 가성비 호스텔", "basis": "bed"}, {"tier": "3★", "name": "Point A 킹스크로스", "price": 170000, "img": "assets/hotel_uk_3star.jpg", "caption": "깔끔한 비즈니스 콤팩트룸 · 역 도보 5분", "basis": "room"}, {"tier": "4★", "name": "크라운 플라자 킹스크로스", "price": 300000, "img": "assets/hotel_uk_4star.jpg", "caption": "넉넉한 4성급 객실 · 조식 포함 요금 확인", "basis": "room"}], "calc": {"flightOptions": [{"name": "경유 최저 · 중국남방항공", "price": 720000}, {"name": "경유 평균 · 에어차이나/동방/LOT", "price": 860000}, {"name": "직항 특가 · 버진애틀랜틱/아시아나", "price": 1360000}, {"name": "직항 국적 · 대한항공", "price": 1460000}], "dailySpend": 95000, "nightsDefault": 4, "nightsOptions": [3, 4, 5, 6], "flightNote": "중국남방 경유 72만~ / 직항 136~146만 (3월·비수기 최저)", "platformNotes": {"official_cannon": "만 17~18세 Cannon 멤버십 £32(약 5.6만) + 경기별 청소년 정가 · 발롯 추첨 또는 Ticket Exchange", "official_red": "성인 Red 멤버십 £36(약 6.4만) + 성인 Cat A/B 정가 · 발롯 추첨 또는 Ticket Exchange", "livefootball": "LiveFootballTickets 실사가(일반 EPL £109~ · 빅매치 £214~ · 4.7★ 후기)", "footballticketnet": "FootballTicketNet 실사가(일반석 €140~ · 상단 측면 €250 전후 · 비교적 저렴)", "stubhub": "StubHub 실사가(Shortside €295~ · Longside €328~ · 수수료 포함 비싼 편 · 비공식 리셀 주의)"}}, "platforms": [{"id": "official_cannon", "name": "공식홈 · Cannon 멤버십 (만 17~18세)", "short": "Cannon"}, {"id": "official_red", "name": "공식홈 · Red 멤버십 (성인)", "short": "Red"}, {"id": "livefootball", "name": "라이브풋볼티켓 (유명 · 가격 적당)", "short": "라이브풋볼"}, {"id": "footballticketnet", "name": "풋볼티켓넷 (덜 알려짐 · 저렴한 편)", "short": "풋볼티켓넷"}, {"id": "stubhub", "name": "스텁허브 (제일 유명 · 수수료 높음)", "short": "스텁허브"}], "platformNotes": {"official_cannon": "만 17~18세 Cannon 멤버십 £32(약 5.6만) + 경기별 청소년 정가 · 발롯 추첨 또는 Ticket Exchange", "official_red": "성인 Red 멤버십 £36(약 6.4만) + 성인 Cat A/B 정가 · 발롯 추첨 또는 Ticket Exchange", "livefootball": "LiveFootballTickets 실사가(일반 EPL £109~ · 빅매치 £214~ · 4.7★ 후기)", "footballticketnet": "FootballTicketNet 실사가(일반석 €140~ · 상단 측면 €250 전후 · 비교적 저렴)", "stubhub": "StubHub 실사가(Shortside €295~ · Longside €328~ · 수수료 포함 비싼 편 · 비공식 리셀 주의)"}, "defaultSeat": 2, "defaultHotel": 1, "anchors": {"airport": "런던 히드로 공항 (LHR)", "hub": "킹스크로스 / 세인트 판크라스", "stay": "킹스크로스 숙소", "venue": "에미레이츠 스타디움"}, "cost": {"flight": 720000, "stay": 680000, "ticket": 210000, "daily": 475000, "total": 2085000}, "startISO": "2027-04-15"}];
 window.__ROUTES__ = [{"id": "r-tokyo-suzuka", "title": "도쿄 경유 스즈카 + 교토 4박5일", "sport": "f1", "sportLabel": "F1 · JPN", "flag": "🇯🇵", "from": "2027-04-08", "to": "2027-04-12", "author": "@minato_f1", "likes": 128, "saves": 64, "tags": ["도쿄 경유", "교토 1박", "U23"], "tip": "스즈카는 토요일 예선·일요일 결승이라 금요일 도착이 여유롭다. 일요일 저녁에 교토로 넘어가면 월요일 아침 공항 이동이 편하고, 신칸센 1시간 값이 1박 값보다 싸다.", "stops": [{"day": 1, "time": "07:30", "cat": "이동", "name": "인천 → 나리타 LCC 탑승", "cost": 129000, "memo": "2시간 30분 · 기내식 별도"}, {"day": 1, "time": "12:00", "cat": "이동", "name": "나리타 → 우에노 (스카이라이너)", "cost": 32000, "memo": "41분"}, {"day": 1, "time": "13:30", "cat": "숙소", "name": "우에노 게스트하우스 체크인", "cost": 55000, "memo": "1박 · 아메요코 도보 5분"}, {"day": 1, "time": "16:00", "cat": "관광", "name": "아메요코 · 우에노 공원 산책", "cost": 12000, "memo": "첫날은 시차 적응만"}, {"day": 2, "time": "08:30", "cat": "이동", "name": "도쿄 → 나고야 (신칸센)", "cost": 150000, "memo": "1시간 40분 · 자유석"}, {"day": 2, "time": "11:30", "cat": "숙소", "name": "나고야역 토요코인 체크인", "cost": 150000, "memo": "2박 · 나고야역 도보 4분"}, {"day": 2, "time": "13:30", "cat": "맛집", "name": "오스 상점가 · 미소카츠 점심", "cost": 18000, "memo": "오스칸논 도보 3분"}, {"day": 2, "time": "19:00", "cat": "맛집", "name": "메이에키 이자카야 저녁", "cost": 22000, "memo": "예약 없이 18시 입장"}, {"day": 3, "time": "07:40", "cat": "이동", "name": "나고야 → 시로코 (킨테츠 특급)", "cost": 25000, "memo": "킨테츠패스 4,900엔 별도"}, {"day": 3, "time": "09:30", "cat": "경기장", "name": "스즈카 서킷 예선 · West Area U23", "cost": 105000, "memo": "U23 반값 · 학생증 지참"}, {"day": 3, "time": "18:30", "cat": "맛집", "name": "나고야 히쓰마부시 저녁", "cost": 20000, "memo": ""}, {"day": 4, "time": "08:00", "cat": "이동", "name": "나고야 → 스즈카이노 (그랑프리호)", "cost": 25000, "memo": ""}, {"day": 4, "time": "10:00", "cat": "경기장", "name": "스즈카 서킷 결승", "cost": 0, "memo": "3일권에 포함"}, {"day": 4, "time": "18:00", "cat": "이동", "name": "이노 → 교토 (JR)", "cost": 45000, "memo": ""}, {"day": 4, "time": "20:00", "cat": "숙소", "name": "교토 게스트하우스 체크인", "cost": 48000, "memo": "1박 · 기온 도보 10분"}, {"day": 5, "time": "09:00", "cat": "관광", "name": "후시미 이나리 · 기온 산책", "cost": 15000, "memo": ""}, {"day": 5, "time": "14:00", "cat": "이동", "name": "교토 → 간사이공항 (하루카)", "cost": 45000, "memo": ""}, {"day": 5, "time": "19:00", "cat": "이동", "name": "간사이 → 인천 LCC 탑승", "cost": 144000, "memo": ""}], "nights": 4, "budget": 1040000}, {"id": "r-london-arsenal", "title": "아스날 + 대영박물관 + 소호 3박4일", "sport": "epl", "sportLabel": "EPL · ENG", "flag": "🇬🇧", "from": "2026-04-11", "to": "2026-04-14", "author": "@gunblue_afc", "likes": 96, "saves": 41, "tags": ["토요일 홈경기", "무료 박물관", "Cannon £32"], "tip": "발롯에 떨어졌으면 경기 당일 아침 9시부터 Ticket Exchange를 30분마다 새로고침한다. 킹스크로스에 숙소를 두면 히드로·에미레이츠·소호가 전부 피카딜리 한 줄로 해결된다.", "stops": [{"day": 1, "time": "09:10", "cat": "이동", "name": "인천 → 히드로 직항 탑승", "cost": 680000, "memo": "14시간 · 편도"}, {"day": 1, "time": "18:30", "cat": "이동", "name": "히드로 → 킹스크로스 (피카딜리)", "cost": 12000, "memo": "55분"}, {"day": 1, "time": "20:00", "cat": "숙소", "name": "Point A 킹스크로스 체크인", "cost": 510000, "memo": "3박 · 역 도보 5분"}, {"day": 2, "time": "10:00", "cat": "관광", "name": "대영박물관 (무료)", "cost": 0, "memo": "로제타석은 4층"}, {"day": 2, "time": "13:00", "cat": "맛집", "name": "코벤트가든 버로우마켓 점심", "cost": 25000, "memo": ""}, {"day": 2, "time": "16:00", "cat": "쇼핑", "name": "소호 · 옥스퍼드스트리트", "cost": 30000, "memo": ""}, {"day": 2, "time": "19:30", "cat": "맛집", "name": "차이나타운 저녁", "cost": 22000, "memo": ""}, {"day": 3, "time": "11:00", "cat": "이동", "name": "킹스크로스 → 아스날역", "cost": 4000, "memo": "피카딜리 3정거장"}, {"day": 3, "time": "12:30", "cat": "쇼핑", "name": "아머리 스토어 · 전설 동상", "cost": 45000, "memo": "킥오프 2시간 전"}, {"day": 3, "time": "15:00", "cat": "경기장", "name": "에미레이츠 스타디움 · North Bank", "cost": 145000, "memo": "Cannon 멤버십 정가"}, {"day": 3, "time": "19:00", "cat": "맛집", "name": "토트넘코트로드 파이앤매시", "cost": 20000, "memo": ""}, {"day": 4, "time": "10:00", "cat": "관광", "name": "노팅힐 · 포토벨로 마켓", "cost": 15000, "memo": "토요일만 마켓"}, {"day": 4, "time": "14:00", "cat": "이동", "name": "킹스크로스 → 히드로", "cost": 12000, "memo": ""}, {"day": 4, "time": "17:20", "cat": "이동", "name": "히드로 → 인천 직항 탑승", "cost": 680000, "memo": ""}], "nights": 3, "budget": 2200000}, {"id": "r-shanghai-bund", "title": "상하이 F1 + 와이탄 야경 2박3일", "sport": "f1", "sportLabel": "F1 · CHN", "flag": "🇨🇳", "from": "2027-04-16", "to": "2027-04-18", "author": "@sonny_f1", "likes": 74, "saves": 33, "tags": ["결승만", "와이탄 야경", "지하철 동선"], "tip": "결승 끝나고 11호선이 밀리니 서킷에서 30분 기다렸다 움직이면 와이탄 야경 22시 소등 전에 충분히 본다. 티켓은 3일권이지만 금요일은 시내 관광에 쓰는 게 낫다.", "stops": [{"day": 1, "time": "08:20", "cat": "이동", "name": "인천 → 푸동 탑승", "cost": 137000, "memo": "2시간 · 편도"}, {"day": 1, "time": "11:00", "cat": "이동", "name": "자기부상 + 2호선 → 인민광장", "cost": 7000, "memo": "60분"}, {"day": 1, "time": "12:30", "cat": "숙소", "name": "인민광장 3성 호텔 체크인", "cost": 200000, "memo": "2박"}, {"day": 1, "time": "15:00", "cat": "관광", "name": "난징동루 · 신천지", "cost": 20000, "memo": ""}, {"day": 1, "time": "19:00", "cat": "맛집", "name": "샤오롱바오 저녁", "cost": 18000, "memo": ""}, {"day": 2, "time": "08:30", "cat": "이동", "name": "인민광장 → 서킷 (2호선→11호선)", "cost": 3000, "memo": "60분"}, {"day": 2, "time": "10:00", "cat": "경기장", "name": "상하이 서킷 · B 1번코너", "cost": 436000, "memo": "3일권"}, {"day": 2, "time": "20:00", "cat": "관광", "name": "와이탄 야경 산책", "cost": 0, "memo": "22시 소등"}, {"day": 2, "time": "21:00", "cat": "맛집", "name": "와이탄 근처 야식", "cost": 25000, "memo": ""}, {"day": 3, "time": "09:00", "cat": "이동", "name": "숙소 → 서킷", "cost": 3000, "memo": ""}, {"day": 3, "time": "11:00", "cat": "경기장", "name": "상하이 서킷 결승", "cost": 0, "memo": "3일권 포함"}, {"day": 3, "time": "16:00", "cat": "이동", "name": "서킷 → 푸동공항", "cost": 7000, "memo": ""}, {"day": 3, "time": "18:40", "cat": "이동", "name": "푸동 → 인천 탑승", "cost": 136000, "memo": ""}], "nights": 2, "budget": 992000}, {"id": "r-suzuka-u23", "title": "스즈카 U23 알뜰 2박3일", "sport": "f1", "sportLabel": "F1 · JPN", "flag": "🇯🇵", "from": "2027-04-09", "to": "2027-04-11", "author": "@hoon_u23", "likes": 51, "saves": 29, "tags": ["U23 반값", "캡슐숙소", "최저가"], "tip": "U23 반값은 스즈카 공식홈만. 여권과 학생증을 챙기고, 토요일 스프린트가 끝나면 바로 이노역으로 뛰어야 셔틀 줄을 피한다. 항공은 주부공항 LCC가 나리타 경유보다 30분 빠르고 싸다.", "stops": [{"day": 1, "time": "07:00", "cat": "이동", "name": "인천 → 주부 LCC 탑승", "cost": 129000, "memo": "편도"}, {"day": 1, "time": "10:30", "cat": "이동", "name": "주부 → 나고야역 (뮤스카이)", "cost": 15000, "memo": "28분"}, {"day": 1, "time": "12:00", "cat": "숙소", "name": "나고야역 캡슐 체크인", "cost": 200000, "memo": "2박 · 방음 약함"}, {"day": 1, "time": "14:00", "cat": "관광", "name": "오스칸논 · 사카에", "cost": 12000, "memo": ""}, {"day": 1, "time": "19:00", "cat": "맛집", "name": "미소니코미 우동", "cost": 9000, "memo": ""}, {"day": 2, "time": "06:50", "cat": "이동", "name": "나고야 → 시로코 (킨테츠)", "cost": 25000, "memo": "킨테츠패스 별도"}, {"day": 2, "time": "09:00", "cat": "경기장", "name": "스즈카 서킷 스프린트 · C석 U23", "cost": 230000, "memo": "학생증 확인"}, {"day": 2, "time": "18:00", "cat": "맛집", "name": "나고야 야키토리", "cost": 15000, "memo": ""}, {"day": 3, "time": "07:30", "cat": "이동", "name": "나고야 → 이노 (그랑프리호)", "cost": 25000, "memo": ""}, {"day": 3, "time": "10:00", "cat": "경기장", "name": "스즈카 서킷 결승", "cost": 0, "memo": "3일권 포함"}, {"day": 3, "time": "17:00", "cat": "이동", "name": "이노 → 주부공항", "cost": 32000, "memo": ""}, {"day": 3, "time": "20:00", "cat": "이동", "name": "주부 → 인천 탑승", "cost": 146000, "memo": ""}], "nights": 2, "budget": 838000}];</script>
 <script>
 /* MATCHDAY GUIDE — interaction layer (no storage, no external calls) */
@@ -2626,6 +2635,7 @@ var TOPBAR_H = 112;
 
     var hint = el('hint-' + g.key);
     if (hint) hint.textContent = personLabel(st.persons) + ' · 숙박 ' + unitTxt;
+    window.__MG_PERSONS__ = st.persons;
 
     var note = $('.calc-note', card);
     if (note) {
@@ -3337,7 +3347,7 @@ var TOPBAR_H = 112;
     var g = guideById(key);
     if (!g) return;
     var start = g.startISO || todayISO();
-    createItinerary('guide', key, start, 3);
+    createItinerary('guide', key, start, 3, builderPersons());
     setView('plan');
     toast('🏆 ' + g.cardName + ' 동선을 일정에 결합했습니다');
   }
@@ -3347,7 +3357,7 @@ var TOPBAR_H = 112;
     if (!r) return;
     materialise(r);
     var nights = Math.max(1, Math.min(9, Number(r.nights) || daysBetween(r.from, r.to) || 3));
-    createItinerary('route', id, r.from || todayISO(), nights);
+    createItinerary('route', id, r.from || todayISO(), nights, builderPersons());
     setView('plan');
     toast('🧭 ' + r.title + ' 루트를 일정에 결합했습니다');
   }
@@ -3384,14 +3394,15 @@ var TOPBAR_H = 112;
     return out;
   }
 
-  function createItinerary(kind, id, start, nights) {
+  function createItinerary(kind, id, start, nights, persons) {
     var it;
+    var pn = Math.min(4, Math.max(1, Math.round(Number(persons) || Number(window.__MG_PERSONS__) || 1)));
     if (kind === 'guide') {
       var g = guideById(id);
       if (!g) return null;
       it = {
         id: 'it-' + Date.now(), title: g.cardName + ' + 내 일정', start: start || todayISO(),
-        nights: Number(nights) || 3,
+        nights: Number(nights) || 3, persons: pn,
         base: { kind: 'guide', id: id, title: g.cardName, breakdown: g.cost },
         stops: scaffold(g.anchors || {}, g.sport, nights)
       };
@@ -3401,7 +3412,7 @@ var TOPBAR_H = 112;
       materialise(r);
       it = {
         id: 'it-' + Date.now(), title: r.title + ' + 내 일정', start: start || todayISO(),
-        nights: Number(nights) || 3,
+        nights: Number(nights) || 3, persons: pn,
         base: { kind: 'route', id: id, title: r.title },
         stops: (r.stops || []).map(function (s, i) {
           return { id: 'b' + i, day: s.day || 1, time: s.time || '', cat: s.cat || '관광', name: s.name, memo: s.memo || '', cost: Number(s.cost) || 0, src: 'base' };
@@ -3493,33 +3504,89 @@ var TOPBAR_H = 112;
     return '<div class="costline"><span>' + esc(k) + '</span><b>' + won(v) + '</b></div>';
   }
 
+  /* ---------------- 인원수 연동 ---------------- */
+  function itinPersons(it) {
+    var n = Math.round(Number(it && it.persons) || 1);
+    return Math.min(4, Math.max(1, n));
+  }
+  function personText(n) { return n === 1 ? '1인 기준' : '총 ' + n + '인 합계'; }
+  function basisStay(h) { return h && h.basis === 'bed' ? 'bed' : 'room'; }
+  function basisUnits(h, n) { return basisStay(h) === 'bed' ? n : Math.ceil(n / 2); }
+
+  /* 가이드 기본값(기본 좌석·숙소·첫 항공·기본 숙박일)을 인원수에 맞춰 다시 계산
+     항공·티켓·식비·현지교통 ×인원 / 숙박은 2인 1실(호스텔·캡슐은 1인 1베드) */
+  function guideCostFor(g, n) {
+    if (!g) return null;
+    var seat = g.seats[g.defaultSeat || 0];
+    var hotel = g.hotels[g.defaultHotel || 0];
+    if (!seat || !hotel) return null;
+    var plat = g.platforms[0].id;
+    var nights = Number(g.calc.nightsDefault) || 3;
+    var unit = (seat.prices && seat.prices[plat] != null) ? seat.prices[plat] : seat.price;
+    var tOpts = g.calc.transitOptions;
+    var to = tOpts && tOpts.length ? (tOpts[g.calc.transitDefault || 0] || tOpts[0]) : null;
+    var flight = ((g.calc.flightOptions[0] || {}).price || 0) * n;
+    var stay = hotel.price * basisUnits(hotel, n) * nights;
+    var ticket = unit * n;
+    var food = (Number(g.calc.dailySpend) || 0) * (nights + 1) * n;
+    var transit = to ? (Number(to.price) || 0) * n : 0;
+    var daily = food + transit;
+    return {
+      flight: flight, stay: stay, ticket: ticket, daily: daily,
+      total: flight + stay + ticket + daily,
+      nights: nights, seatShort: seat.short,
+      units: basisUnits(hotel, n),
+      unitText: basisUnits(hotel, n) + (basisStay(hotel) === 'bed' ? '베드' : '실'),
+      ruleText: basisStay(hotel) === 'bed' ? '1인 1베드' : '2인 1실'
+    };
+  }
+
   function costHTML(it) {
-    var b = it.base && it.base.kind === 'guide' ? it.base.breakdown : null;
-    var baseSum = 0, mineSum = 0, mineCount = 0, baseCount = 0;
+    var n = itinPersons(it);
+    var g = it.base && it.base.kind === 'guide' ? guideById(it.base.id) : null;
+    var b = g ? guideCostFor(g, n) : null;
+    var mineSum = 0, mineCount = 0;
     (it.stops || []).forEach(function (s) {
-      if (s.src === 'base') { baseCount++; baseSum += Number(s.cost) || 0; }
-      else { mineCount++; mineSum += Number(s.cost) || 0; }
+      if (s.src !== 'base') { mineCount++; mineSum += Number(s.cost) || 0; }
     });
-    var lines = '';
+    var lines, baseSum, basis = '';
     if (b) {
-      baseSum = Number(b.total) || (b.flight + b.stay + b.ticket + b.daily);
+      baseSum = b.total;
       lines = costLineHTML('항공', b.flight) + costLineHTML('숙박', b.stay) +
               costLineHTML('티켓', b.ticket) + costLineHTML('식비·교통', b.daily);
+      basis = b.seatShort + ' · ' + b.unitText + ' · ' + b.nights + '박';
+    } else if (it.base && it.base.breakdown) {
+      var o = it.base.breakdown, rooms = Math.ceil(n / 2);
+      baseSum = (Number(o.flight) || 0) * n + (Number(o.stay) || 0) * rooms +
+                (Number(o.ticket) || 0) * n + (Number(o.daily) || 0) * n;
+      lines = costLineHTML('항공', (Number(o.flight) || 0) * n) + costLineHTML('숙박', (Number(o.stay) || 0) * rooms) +
+              costLineHTML('티켓', (Number(o.ticket) || 0) * n) + costLineHTML('식비·교통', (Number(o.daily) || 0) * n);
+      basis = '숙박 ' + rooms + '실 기준';
     } else {
+      var baseCount = 0, rooms2 = Math.ceil(n / 2);
+      baseSum = 0;
+      (it.stops || []).forEach(function (s) {
+        if (s.src !== 'base') return;
+        baseCount++;
+        baseSum += (Number(s.cost) || 0) * (s.cat === '숙소' ? rooms2 : n);
+      });
       lines = costLineHTML('베이스 루트 스톱 ' + baseCount + '개', baseSum);
+      basis = '숙소 ' + rooms2 + '실 · 나머지 ×' + n + '인';
     }
     var total = baseSum + mineSum;
     return '<div class="costbox">' +
-      '<div class="card-head" style="margin-bottom:8px"><span class="slabel"><i></i>통합 총경비 <em>/ TOTAL</em></span><span class="hint">1인 · 기본값 기준</span></div>' +
+      '<div class="card-head" style="margin-bottom:8px"><span class="slabel"><i></i>통합 총경비 <em>/ TOTAL</em></span>' +
+        '<span class="hint">' + esc(personText(n)) + (n > 1 && total > 0 ? ' · 1인당 ' + won(total / n) : '') + '</span></div>' +
       '<div class="costgrid">' +
         '<div class="costcol"><div class="costcol-k">기본 동선 · ' + esc(it.base ? it.base.title : '') + '</div>' + lines +
-          '<div class="costcol-sum"><span>소계</span><b>' + won(baseSum) + '</b></div></div>' +
+          '<div class="costcol-sum"><span>소계' + (basis ? ' <em>' + esc(basis) + '</em>' : '') + '</span><b>' + won(baseSum) + '</b></div></div>' +
         '<div class="costcol"><div class="costcol-k">내가 추가한 일정 · ' + mineCount + '개</div>' +
           costLineHTML('관광·맛집·쇼핑·자유시간', mineSum) +
           '<div class="costcol-sum"><span>소계</span><b>' + won(mineSum) + '</b></div></div>' +
       '</div>' +
-      '<div class="costtotal"><span>직관 + 개인일정 통합 총경비</span><b>' + won(total) + '</b></div>' +
-      '<p class="calc-note">기본 동선 금액은 공식 가이드 계산기의 기본값(1인·숙박 1실) 기준이고, 유저 루트는 스톱에 적힌 예상비 합계입니다.</p>' +
+      '<div class="costtotal"><span>직관 + 개인일정 통합 총경비 <em>' + esc(personText(n)) + '</em></span><b>' + won(total) + '</b></div>' +
+      '<p class="calc-note">인원을 바꾸면 항공·티켓·식비·교통은 인원만큼, 숙박은 2인 1실(호스텔·캡슐은 1인 1베드) 기준으로 바로 다시 계산됩니다. ' +
+        '내가 추가한 일정 금액은 직접 적은 값 그대로입니다.</p>' +
       '</div>';
   }
 
@@ -3552,12 +3619,15 @@ var TOPBAR_H = 112;
     }
     var nightOpts = '';
     for (var n = 1; n <= 9; n++) nightOpts += '<option value="' + n + '"' + (n === Number(it.nights) ? ' selected' : '') + '>' + (n + 1) + '일 · ' + n + '박</option>';
+    var pn = itinPersons(it), personOpts = '';
+    for (var pi = 1; pi <= 4; pi++) personOpts += '<option value="' + pi + '"' + (pi === pn ? ' selected' : '') + '>' + pi + '인</option>';
     planHost.innerHTML =
       '<div class="itinhead">' +
         '<div><b>' + esc(it.title) + '</b>' +
           '<div class="itinhead-sub">' +
             '<input type="date" data-itin-start value="' + esc(it.start) + '" aria-label="여행 시작일">' +
             '<select data-itin-nights aria-label="체류일">' + nightOpts + '</select>' +
+            '<select data-itin-persons aria-label="인원수">' + personOpts + '</select>' +
             '<span class="mono" style="font-size:10.5px;color:var(--muted)">' + esc(spanText(it.start, addDays(it.start, days - 1))) + '</span>' +
           '</div>' +
         '</div>' +
@@ -3707,6 +3777,13 @@ var TOPBAR_H = 112;
   }
 
   /* ---------------- base picker ---------------- */
+  function builderPersons() {
+    var s = el('mgPersons');
+    var n = s ? Number(s.value) : 0;
+    if (!n) n = Number(window.__MG_PERSONS__) || 1;
+    return Math.min(4, Math.max(1, Math.round(n)));
+  }
+
   function renderBaseOptions() {
     var sel = el('mgBase');
     if (!sel) return;
@@ -3735,6 +3812,12 @@ var TOPBAR_H = 112;
       for (var d = 1; d <= 9; d++) o += '<option value="' + d + '"' + (d === 3 ? ' selected' : '') + '>' + (d + 1) + '일 · ' + d + '박</option>';
       ns.innerHTML = o;
     }
+    var ps = el('mgPersons');
+    if (ps && !ps.options.length) {
+      var po = '', cur = Math.min(4, Math.max(1, Number(window.__MG_PERSONS__) || 1));
+      for (var q = 1; q <= 4; q++) po += '<option value="' + q + '"' + (q === cur ? ' selected' : '') + '>' + q + '인</option>';
+      ps.innerHTML = po;
+    }
   }
 
   function prefillFromBase() {
@@ -3759,7 +3842,7 @@ var TOPBAR_H = 112;
     var parts = v.split(':'), kind = parts[0], id = parts.slice(1).join(':');
     var nights = Number(el('mgNights').value) || 3;
     var start = el('mgStart').value || todayISO();
-    var it = createItinerary(kind, id, start, nights);
+    var it = createItinerary(kind, id, start, nights, builderPersons());
     if (it) toast('🗓️ 기본 동선을 배치했습니다 — 개인 일정을 추가해 보세요');
   }
 
@@ -3952,6 +4035,11 @@ var TOPBAR_H = 112;
     if (t.hasAttribute && t.hasAttribute('data-itin-nights')) {
       var n = Number(t.value) || 3;
       updateItin(function (it) { it.nights = n; });
+      return;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-itin-persons')) {
+      var pn = Math.min(4, Math.max(1, Number(t.value) || 1));
+      updateItin(function (it) { it.persons = pn; });
       return;
     }
   });
