@@ -41,6 +41,29 @@ projects/matchday-guide/
 
 `build.py` 실행에 필요한 것은 파이썬 3 기본 라이브러리뿐입니다(외부 패키지 없음).
 
+## UI 규칙 — 누를 수 있는 것과 읽기만 하는 것 (2026-12-06)
+
+`src/style.css` 상단 `:root`에 컨트롤 토큰이 있습니다. 라이트·다크 두 곳 모두 같은 이름을 씁니다.
+
+| 토큰 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| `--ctl-edge` | 라이트 `rgba(12,13,15,.27)` / 다크 `rgba(255,255,255,.24)` | `**버튼·입력**`: `.btn`, `.mini`, `.fbtn`, `.vtab`, `.rlike`, `.itchip`, `.tl-link`, `.themebtn`, `select`·`input`·`textarea` |
+| `--ctl-line` | 라이트 `rgba(12,13,15,.22)` / 다크 `rgba(255,255,255,.14)` | `**누를 수 있는 행**`: `.chip`, `.stay`, `.tl-item`, `.gcard` |
+| `--ctl-line-strong` | 라이트 `.42` / 다크 `.40` | 호버 테두리 |
+| `--ctl-shadow` | `0 1px 2px rgba(10,11,13,.07)` | 컨트롤 기본 그림자 |
+| `--chip-bg` | 라이트 `#F1F2F5` / 다크 `#1A1D20` | `**읽기 전용 배지·칩**`: `.badge`, `.pill`, `.rpl`, `.rtag`, `.vbadge`, `.lg` |
+
+규칙 세 가지:
+
+1. **주요 행동은 하나만** — `.btn.primary`(솔리드 다크)는 한 화면에 하나. `내 일정에 저장`, `내 일정과 결합`,
+   `구글맵에서 동선 열기`, `일정 만들기`, `피드에 등록하기` 같은 마무리 행동에만 씁니다.
+2. **나머지 버튼은 테두리 + 표면색 + 미세 그림자** — 테두리를 "보이게" 하려면 `--ctl-edge`를 쓰세요.
+   `--line`(#E8E8EC)은 카드·표의 헤어라인 전용이라 버튼에 쓰면 다시 안 보입니다.
+3. **읽기 전용은 테두리 없음** — 배지·장소 칩·범례(`.lg`)는 `--chip-bg` 배경만. 테두리를 두르면 버튼으로 오해됩니다.
+
+표·목록에서 고르는 줄은 라디오 점(`.ptable.transit`)이나 좌측 액센트 바로 선택 상태를 보여 줍니다.
+포커스 링은 `:focus-visible`에서 나오고, 폼 입력은 `box-shadow:var(--focus)` 소프트 링을 씁니다.
+
 ## 제휴 링크 넣기
 
 `index.html`의 예약 버튼은 모두 `data-aff="skyscanner|trip|booking|agoda|f1tickets|p1travel|juss|suzuka|arsenal"`
