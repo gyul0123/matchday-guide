@@ -296,7 +296,7 @@ html[data-theme="dark"] .brand-mark{background:var(--ink);color:#0A0B0D}
 html[data-theme="dark"] .fbtn.on{color:#0A0B0D}
 
 /* ---------- guide cards ---------- */
-.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gcard{
   position:relative;text-align:left;cursor:pointer;
   background:var(--surface);border:1px solid var(--ctl-line);border-radius:var(--r);
@@ -319,8 +319,8 @@ html[data-theme="dark"] .fbtn.on{color:#0A0B0D}
 .gcard.soon-card{border-style:dashed;background:transparent;cursor:default;color:var(--muted)}
 .gcard.soon-card:hover{box-shadow:none;border-color:var(--line)}
 .gcard.soon-card .gname{color:var(--muted)}
-@media (max-width:1000px){ .gcards{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:560px){ .gcards{grid-template-columns:1fr} }
+@media (max-width:767px){ .gcards{grid-template-columns:1fr} }
+@media (max-width:900px){ .ggrid{grid-template-columns:1fr} .span2{grid-column:auto} }
 
 /* ---------- guide panel ---------- */
 .guide{padding:22px 0 4px;scroll-margin-top:120px}
@@ -372,7 +372,7 @@ html[data-theme="dark"] .badge.ink{color:#0A0B0D}
   .card-head .hint{margin-left:auto}
 }
 .span2{grid-column:1/-1}
-@media (max-width:900px){ .ggrid{grid-template-columns:1fr} .span2{grid-column:auto} }
+@media (max-width:767px){ .ggrid{grid-template-columns:1fr} .span2{grid-column:auto} }
 
 /* ---------- map ---------- */
 .mapbox{position:relative;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);overflow:hidden}
@@ -1033,6 +1033,107 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){ .toast{bottom:calc(78px + env(safe-area-inset-bottom))} }
 
+/* ==========================================================================
+   v0.3 — 종목(1단) → 경기(2단) 선택 · 폰 / 패드 / PC 3단계 반응형
+   ========================================================================== */
+
+/* ---------- 1단계: 스포츠 종목 카드 ---------- */
+.gcard.sport{padding:16px 16px 14px;gap:6px;min-height:152px}
+.gcard.sport .gflag{font-size:24px}
+.gcard.sport .gsport{font-size:9.5px}
+.sport-name{font-family:var(--disp);font-weight:800;font-size:34px;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.sport-line{font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em}
+.gcard.sport .gmeta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sport-count{
+  font-size:9px;font-weight:700;letter-spacing:.06em;white-space:nowrap;
+  background:var(--chip-bg);color:var(--chip-ink);border-radius:4px;padding:2px 6px;
+}
+.gcard.sport.on .sport-count{background:var(--ink);color:var(--surface)}
+html[data-theme="dark"] .gcard.sport.on .sport-count{color:#0A0B0D}
+.gcard.sport.soon-sport{border-style:dashed;color:var(--muted)}
+.gcard.sport.soon-sport .sport-name{color:var(--muted)}
+.gcard.sport.soon-sport.on{border-style:solid;border-color:var(--ink)}
+
+/* ---------- 2단계: 경기 / 도시 선택 바 ---------- */
+.matchbar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);
+  padding:11px 13px;margin:6px 0 4px;
+}
+.matchbar-lab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.matchbar-sport{
+  font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);
+  text-transform:uppercase;white-space:nowrap;
+}
+.matchgroups{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.matchgroup{display:flex;gap:8px;flex-wrap:wrap}
+.matchgroup[hidden]{display:none !important}
+.mbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--ctl-edge);background:var(--surface);color:var(--ink-2);
+  border-radius:var(--r-sm);padding:9px 13px;font-size:12.5px;font-weight:700;
+  cursor:pointer;box-shadow:var(--ctl-shadow);white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s,box-shadow .15s;
+}
+.mbtn:hover{border-color:var(--ctl-line-strong);color:var(--ink);box-shadow:var(--ctl-shadow-hover)}
+.mbtn.on{background:var(--ink);border-color:var(--ink);color:var(--surface);box-shadow:0 1px 2px rgba(10,11,13,.22)}
+html[data-theme="dark"] .mbtn.on{color:#0A0B0D}
+.mbtn .mflag{font-size:15px;line-height:1}
+.mbtn .mdate{font-size:10px;font-weight:600;opacity:.68}
+.soonbanner{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.soonbanner b{color:var(--ink);font-size:12.5px}
+
+/* ---------- 가이드 본문: 왼쪽 콘텐츠 + 오른쪽 계산기 ---------- */
+.glayout{display:flex;flex-direction:column;gap:14px}
+.gmain{display:contents}
+.gmain>.ggrid:nth-child(1){order:1}
+.gcalc{order:2;min-width:0}
+.gmain>.ggrid:nth-child(2){order:3}
+body.nba-mode .mtot{display:none}
+.soonbox{
+  border:1px dashed var(--ctl-line-strong);border-radius:var(--r);
+  background:var(--surface-2);padding:22px;margin:4px 0 8px;max-width:640px;
+}
+.soonbox-h{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.01em;margin-bottom:6px}
+.soonbox p{margin:0 0 14px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.soonbox .btn{width:auto}
+
+/* ---------- 폰 (~767px): 1열 세로 스택 ---------- */
+@media (max-width:767px){
+  .gcard.sport{min-height:0;padding:14px}
+  .sport-name{font-size:28px}
+  .matchbar{padding:10px 11px;gap:10px}
+  .matchgroups{margin-left:0;width:100%}
+  .matchgroup,.soonbanner{width:100%}
+  .mbtn{flex:1 1 auto;justify-content:center;padding:11px 10px;font-size:12px;min-height:44px}
+  .gcalc{gap:0}
+}
+
+/* ---------- 패드 (768px ~ 1180px): 3카드 한 줄 · 2열 카드 · 터치 친화 ---------- */
+@media (min-width:768px) and (max-width:1180px){
+  .gcard.sport{min-height:164px;padding:17px 17px 15px}
+  .sport-name{font-size:38px}
+  .gcard.sport .gsport{font-size:10px}
+  .sport-line{font-size:13px}
+  .mbtn{min-height:46px;padding:10px 14px;font-size:13px}
+  .matchbar{padding:12px 14px}
+  .section{padding-top:30px}
+}
+
+/* ---------- PC (1181px~): 1240~1280 와이드 + 오른쪽 sticky 계산기 ---------- */
+@media (min-width:1181px){
+  .wrap,.topbar-in,.hero-in,.vtabs-in{max-width:1280px}
+  .glayout{display:grid;grid-template-columns:minmax(0,1fr) 412px;gap:18px;align-items:start}
+  .gmain{display:block}
+  .gmain>.ggrid+.ggrid{margin-top:14px}
+  .gcalc{position:sticky;top:118px}
+  .gcalc .calc{grid-template-columns:minmax(0,1fr)}
+  .gcalc .card{padding:16px 16px 15px}
+  .gcalc .total-v{font-size:30px}
+  .gcard.sport{min-height:172px}
+  .sport-name{font-size:42px}
+}
+
 </style>
 </head>
 <body id="top">
@@ -1106,44 +1207,52 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
 <main>
   <section class="section wrap" id="guides">
     <div class="section-head">
-      <div class="slabel"><i></i>가이드 선택 <em>/ 01</em></div>
-      <div class="filters" role="tablist" aria-label="종목 필터">
-        <button class="fbtn on" data-sport="all" role="tab" aria-selected="true">전체 <span class="mono">4</span></button>
-        <button class="fbtn" data-sport="f1" role="tab" aria-selected="false">F1 <span class="mono">2</span></button>
-        <button class="fbtn" data-sport="epl" role="tab" aria-selected="false">EPL 축구 <span class="mono">1</span></button>
-      </div>
+      <div class="slabel"><i></i>종목 선택 <em>/ 01</em></div>
+      <span class="hint">종목 → 경기 순서로 고르세요</span>
     </div>
-    <div class="gcards" role="tablist" aria-label="직관 가이드">
-<button class="gcard on" data-guide="shanghai" data-sport="f1" role="tab"
-        aria-selected="true" aria-controls="guide-shanghai" id="tab-shanghai">
-  <div class="gcard-top"><span class="gflag">🇨🇳</span><span class="gsport">F1 · CHN</span></div>
-  <div class="gname">상하이 F1 그랑프리</div>
-  <div class="gdate mono">2027.04.16 – 04.18</div>
-  <div class="gmeta">푸동공항 → 11호선 → 서킷 · 3일권 6등급</div>
+    <div class="gcards" role="tablist" aria-label="스포츠 종목">
+<button class="gcard sport on" data-sport="f1" role="tab"
+        aria-selected="true" aria-controls="matchgroup-f1" id="sport-f1">
+  <div class="gcard-top"><span class="gflag">🏎️</span><span class="gsport">Formula 1</span></div>
+  <div class="sport-name">F1</div>
+  <div class="sport-line">상하이 · 스즈카</div>
+  <div class="gmeta"><span>2027 시즌 · 4월</span><span class="sport-count mono">2 GUIDES</span></div>
 </button>
-<button class="gcard" data-guide="suzuka" data-sport="f1" role="tab"
-        aria-selected="false" aria-controls="guide-suzuka" id="tab-suzuka">
-  <div class="gcard-top"><span class="gflag">🇯🇵</span><span class="gsport">F1 · JPN</span></div>
-  <div class="gname">스즈카 F1 그랑프리</div>
-  <div class="gdate mono">2027.04.09 – 04.11</div>
-  <div class="gmeta">일본 최초 스프린트 · U23 반값 · 예매 오픈</div>
+<button class="gcard sport" data-sport="epl" role="tab"
+        aria-selected="false" aria-controls="matchgroup-epl" id="sport-epl">
+  <div class="gcard-top"><span class="gflag">⚽</span><span class="gsport">Premier League</span></div>
+  <div class="sport-name">EPL</div>
+  <div class="sport-line">런던 아스날</div>
+  <div class="gmeta"><span>26/27 시즌 · 런던</span><span class="sport-count mono">1 GUIDE</span></div>
 </button>
-<button class="gcard" data-guide="arsenal" data-sport="epl" role="tab"
-        aria-selected="false" aria-controls="guide-arsenal" id="tab-arsenal">
-  <div class="gcard-top"><span class="gflag">🇬🇧</span><span class="gsport">EPL · ENG</span></div>
-  <div class="gname">런던 아스날 직관</div>
-  <div class="gdate mono">2026/27 시즌 · 4–5월</div>
-  <div class="gmeta">Cannon £32 vs P1 Travel · 비공식 리셀 경고</div>
-</button>
-<div class="gcard soon-card">
-  <div class="gcard-top"><span class="gflag">🇺🇸</span><span class="gsport">NBA</span></div>
-  <div class="gname">인디애나 페이서스</div>
-  <div class="gdate mono">COMING SOON</div>
-  <div class="gmeta">할리버튼 홈경기 · 게인브리지필드하우스 좌석·항공 가이드 준비중</div>
-</div></div>
+<button class="gcard sport soon-sport" data-sport="nba" role="tab"
+        aria-selected="false" aria-controls="matchgroup-nba" id="sport-nba">
+  <div class="gcard-top"><span class="gflag">🏀</span><span class="gsport">NBA</span></div>
+  <div class="sport-name">NBA</div>
+  <div class="sport-line">인디애나 페이서스</div>
+  <div class="gmeta"><span>홈경기 가이드 준비중</span><span class="sport-count mono">COMING SOON</span></div>
+</button></div>
   </section>
 
   <div class="wrap">
+    
+<div class="matchbar" id="matchBar">
+  <div class="matchbar-lab">
+    <span class="slabel"><i></i>경기 선택 <em>/ 02</em></span>
+    <span class="matchbar-sport mono" id="mbSport">F1 · CHN</span>
+  </div>
+  <div class="matchgroups"><div class="matchgroup" id="matchgroup-f1" data-sport="f1" role="tablist" aria-labelledby="sport-f1"><button class="mbtn on" data-guide="shanghai" role="tab"
+        aria-selected="true">
+  <span class="mflag">🇨🇳</span><span class="mname">상하이 GP</span><span class="mdate mono">4/16–18</span>
+</button><button class="mbtn" data-guide="suzuka" role="tab"
+        aria-selected="false">
+  <span class="mflag">🇯🇵</span><span class="mname">스즈카 GP</span><span class="mdate mono">4/09–11</span>
+</button></div><div class="matchgroup" id="matchgroup-epl" data-sport="epl" role="tablist" aria-labelledby="sport-epl" hidden><button class="mbtn" data-guide="arsenal" role="tab"
+        aria-selected="false">
+  <span class="mflag">🇬🇧</span><span class="mname">런던 아스날</span><span class="mdate mono">26/27 시즌</span>
+</button></div><div class="matchgroup" id="matchgroup-nba" data-sport="nba" role="tablist" aria-labelledby="sport-nba" hidden><div class="soonbanner"><b>🏀 NBA 인디애나 페이서스</b><span>할리버튼 홈경기 좌석·항공 가이드를 준비하고 있어요. F1·EPL과 같은 형식으로 곧 열립니다.</span></div></div></div>
+</div>
+    
 <article class="guide" id="guide-shanghai" role="tabpanel" aria-labelledby="tab-shanghai">
   
 <header class="ghead">
@@ -1161,8 +1270,10 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <button class="btn" type="button" data-merge-guide="shanghai">➕ 내 일정 결합하기</button>
   <span class="gactions-note">저장하면 <b>🗓️ 내 저장 · 일정 결합</b> 탭에서 개인 일정과 합칠 수 있습니다.</span>
 </div>
-  <div class="ggrid">
-    
+  <div class="glayout">
+    <div class="gmain">
+      <div class="ggrid">
+        
 <section class="card">
   <div class="card-head">
     <span class="slabel"><i></i>동선 노선도 <em>/ ROUTE</em></span>
@@ -1178,7 +1289,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   </div>
   <p class="map-note">공항 → 인민광장(숙소) → 11호선 → 서킷. 시내 이동은 전부 지하철·자기부상. 서킷역에서 스탠드까지 도보 10~15분. <span class="mono" style="font-size:10px;color:var(--muted)">노선도는 개략도로, 실제 거리와 비례하지 않습니다.</span></p>
 </section>
-    
+        
 <section class="card" id="seat-shanghai" data-key="shanghai">
   <div class="card-head">
     <span class="slabel"><i></i>좌석 시야 <em>/ SEAT VIEW</em></span>
@@ -1196,7 +1307,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <div class="seatprice"><span>공식홈 <b>336,000원</b></span><span>F1 Tickets <b>390,000원</b></span><span>P1 Travel <b>385,000원</b></span><span>현지가 1,680위안</span></div>
   <div class="seatwarn"></div>
 </section>
-    
+        
 <section class="card" id="stops-shanghai">
   <div class="card-head">
     <span class="slabel"><i></i>상세 동선 <em>/ STOPS</em></span>
@@ -1244,7 +1355,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <div class="tl-transit">🚇 2호선 → 11호선 환승 (약 60분)</div>
 </div></div>
 </section>
-    
+        
 <section class="card" id="stay-shanghai" data-key="shanghai">
   <div class="card-head">
     <span class="slabel"><i></i>숙소 <em>/ STAY</em></span>
@@ -1272,8 +1383,57 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
     <figcaption class="staycap">인민광장·난징동루 도보권 객실 · 1박 130,000원 · 2인 1실</figcaption>
   </figure>
 </section>
-    
-    
+        
+      </div>
+      <div class="ggrid">
+        
+<section class="card span2">
+  <div class="card-head">
+    <span class="slabel"><i></i>좌석 등급 비교 <em>/ 1인 3일권</em></span>
+    <span class="hint">단위: 원</span>
+  </div>
+  <div class="tablescroll">
+    <table class="ptable">
+      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>F1 Tickets</th><th>P1 Travel</th><th>현지가</th></tr></thead>
+      <tbody><tr data-seat="0" class=""><td><b>C/F/J 잔디</b></td><td>C/F/J 잔디 언덕 구역</td><td><b>9.6만</b></td><td class="na">미판매</td><td class="na">미판매</td><td class="na">480위안</td></tr><tr data-seat="1" class=""><td><b>E석</b></td><td>T11~13 코너 &amp; 백스트레이트</td><td><b>31.6만</b></td><td><b>34.0만</b></td><td><b>31.1만</b></td><td class="na">1,580위안</td></tr><tr data-seat="2" class="on"><td><b>H/K 헤어핀</b></td><td>T14 헤어핀 (1.2km 직선 끝)</td><td><b>33.6만</b></td><td><b>39.0만</b></td><td><b>38.5만</b></td><td class="na">1,680위안</td></tr><tr data-seat="3" class=""><td><b>B 1번코너</b></td><td>T1~3 달팽이 코너 · 피트 출구</td><td><b>43.6만</b></td><td><b>50.0만</b></td><td><b>49.5만</b></td><td class="na">2,180위안</td></tr><tr data-seat="4" class=""><td><b>A LOW</b></td><td>메인 스트레이트 하단 (1층)</td><td><b>51.6만</b></td><td><b>60.0만</b></td><td><b>59.5만</b></td><td class="na">2,580위안</td></tr><tr data-seat="5" class=""><td><b>A HIGH</b></td><td>메인 스트레이트 상단 (2층)</td><td><b>65.6만</b></td><td><b>81.5만</b></td><td><b>81.5만</b></td><td class="na">3,280위안</td></tr></tbody>
+    </table>
+  </div>
+  <p class="calc-note">공식홈: Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상 · F1 Tickets: 2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매 · P1 Travel: 2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매</p>
+  <p class="calc-note">가격은 2027년 4월 F1 주간 조회 기준이며, 2027 상하이 티켓 정가는 아직 공개되지 않아 2026년 공식가를 기준으로 표시합니다. 항공·숙소는 변동됩니다.</p>
+</section>
+        
+<section class="card span2">
+  <div class="card-head">
+    <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
+    <span class="hint">현장에서 바로 쓰는 것들</span>
+  </div>
+  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">H/K가 가성비 1순위</div><p class="tip-p">1.2km 직선 끝 T14 헤어핀. 지붕과 대형 전광판까지 있는데 1,680위안 — A HIGH의 절반값이다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">잔디석은 중국 현지 전용</div><p class="tip-p">480위안 잔디석은 Juss Sports에서만 판다. F1 Tickets·P1 Travel에서는 판매하지 않는다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">일요일만 간다면 단일권</div><p class="tip-p">H/K 1,450위안, B 1,890위안. 3일을 다 앉을 수 없어도 결승은 볼 수 있다.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">11호선 하나로 끝</div><p class="tip-p">서킷역 하차 후 도보. 경기 직후 역이 붐비니 30~40분 여유를 두고 움직인다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">서킷은 도심 밖</div><p class="tip-p">인민광장에서 편도 1시간. 3일권이면 자딩 쪽 숙소로 옮기는 선택지도 계산해 볼 만하다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">4월 비 대비</div><p class="tip-p">상하이 4월 중순은 비가 잦다. 지붕 없는 스탠드는 우비를 챙기고, 우산은 통제될 수 있다.</p></div></div>
+</section>
+        
+<section class="card span2" id="booking-shanghai">
+  <div class="card-head">
+    <span class="slabel"><i></i>예약 · 제휴 <em>/ BOOK</em></span>
+    <span class="hint">새 탭에서 열림</span>
+  </div>
+  <div class="book">
+    <div class="bookgrp">
+    <h4>항공 <em>인천 → 푸동 (PVG)</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.skyscanner.co.kr/transport/flights/icn/pvg/270415/270419/?adults=1" target="_blank" rel="noopener sponsored" data-aff="skyscanner">스카이스캐너<span class="mono">최저가 비교 ↗</span></a><a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&amp;acity=pvg&amp;ddate=2027-04-15&amp;rdate=2027-04-19&amp;triptype=rt&amp;class=y&amp;quantity=1" target="_blank" rel="noopener sponsored" data-aff="trip">트립닷컴<span class="mono">항공+호텔 ↗</span></a><a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20PVG%20from%20ICN%20on%202027-04-15%20through%202027-04-19" target="_blank" rel="noopener sponsored" data-aff="googleflight">구글 플라이트<span class="mono">날짜 ±3일 ↗</span></a></div>
+  </div>
+    <div class="bookgrp">
+    <h4>숙소 <em>인민광장 · 난징동루</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.booking.com/searchresults.ko.html?ss=Shanghai%20People%27s%20Square&amp;checkin=2027-04-15&amp;checkout=2027-04-19&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=KRW" target="_blank" rel="noopener sponsored" data-aff="booking">부킹닷컴<span class="mono">무료 취소 ↗</span></a><a class="btn" href="https://www.agoda.com/ko-kr/search?text=Shanghai%20People%27s%20Square&amp;checkIn=2027-04-15&amp;checkOut=2027-04-19&amp;adults=1&amp;rooms=1" target="_blank" rel="noopener sponsored" data-aff="agoda">아고다<span class="mono">회원가 ↗</span></a></div>
+  </div>
+    <div class="bookgrp">
+    <h4>티켓 <em>3일권 · 2027</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.juss-sports.com/" target="_blank" rel="noopener sponsored" data-aff="juss">Juss Sports (주최)<span class="mono">12월 오픈 예상 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a></div>
+  </div>
+    <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
+  </div>
+</section>
+      </div>
+    </div>
+    <aside class="gcalc">
 <section class="card span2" id="calc-shanghai" data-key="shanghai">
   <div class="card-head">
     <span class="slabel"><i></i>총경비 계산기 <em>/ BUDGET</em></span>
@@ -1329,52 +1489,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
       <p class="calc-note">항공 청주 22.9만 / 인천 27.3만 / 동방 29만 / 대한항공 39.1만 (2027년 4월 F1 주간) · Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상 · 숙박은 2인 1실 기준 — 3·4인은 2실로 계산합니다.</p>
     </div>
   </div>
-</section>
-    
-<section class="card span2">
-  <div class="card-head">
-    <span class="slabel"><i></i>좌석 등급 비교 <em>/ 1인 3일권</em></span>
-    <span class="hint">단위: 원</span>
-  </div>
-  <div class="tablescroll">
-    <table class="ptable">
-      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>F1 Tickets</th><th>P1 Travel</th><th>현지가</th></tr></thead>
-      <tbody><tr data-seat="0" class=""><td><b>C/F/J 잔디</b></td><td>C/F/J 잔디 언덕 구역</td><td><b>9.6만</b></td><td class="na">미판매</td><td class="na">미판매</td><td class="na">480위안</td></tr><tr data-seat="1" class=""><td><b>E석</b></td><td>T11~13 코너 &amp; 백스트레이트</td><td><b>31.6만</b></td><td><b>34.0만</b></td><td><b>31.1만</b></td><td class="na">1,580위안</td></tr><tr data-seat="2" class="on"><td><b>H/K 헤어핀</b></td><td>T14 헤어핀 (1.2km 직선 끝)</td><td><b>33.6만</b></td><td><b>39.0만</b></td><td><b>38.5만</b></td><td class="na">1,680위안</td></tr><tr data-seat="3" class=""><td><b>B 1번코너</b></td><td>T1~3 달팽이 코너 · 피트 출구</td><td><b>43.6만</b></td><td><b>50.0만</b></td><td><b>49.5만</b></td><td class="na">2,180위안</td></tr><tr data-seat="4" class=""><td><b>A LOW</b></td><td>메인 스트레이트 하단 (1층)</td><td><b>51.6만</b></td><td><b>60.0만</b></td><td><b>59.5만</b></td><td class="na">2,580위안</td></tr><tr data-seat="5" class=""><td><b>A HIGH</b></td><td>메인 스트레이트 상단 (2층)</td><td><b>65.6만</b></td><td><b>81.5만</b></td><td><b>81.5만</b></td><td class="na">3,280위안</td></tr></tbody>
-    </table>
-  </div>
-  <p class="calc-note">공식홈: Juss Sports 2026 정가 기준 · 2027 정가는 12월 오픈 예상 · F1 Tickets: 2026 해외 공식 스토어 실거래 수준 · 잔디석 미판매 · P1 Travel: 2026 P1 Travel 실세가 참고 (€207–542) · 잔디석 미판매</p>
-  <p class="calc-note">가격은 2027년 4월 F1 주간 조회 기준이며, 2027 상하이 티켓 정가는 아직 공개되지 않아 2026년 공식가를 기준으로 표시합니다. 항공·숙소는 변동됩니다.</p>
-</section>
-    
-<section class="card span2">
-  <div class="card-head">
-    <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
-    <span class="hint">현장에서 바로 쓰는 것들</span>
-  </div>
-  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">H/K가 가성비 1순위</div><p class="tip-p">1.2km 직선 끝 T14 헤어핀. 지붕과 대형 전광판까지 있는데 1,680위안 — A HIGH의 절반값이다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">잔디석은 중국 현지 전용</div><p class="tip-p">480위안 잔디석은 Juss Sports에서만 판다. F1 Tickets·P1 Travel에서는 판매하지 않는다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">일요일만 간다면 단일권</div><p class="tip-p">H/K 1,450위안, B 1,890위안. 3일을 다 앉을 수 없어도 결승은 볼 수 있다.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">11호선 하나로 끝</div><p class="tip-p">서킷역 하차 후 도보. 경기 직후 역이 붐비니 30~40분 여유를 두고 움직인다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">서킷은 도심 밖</div><p class="tip-p">인민광장에서 편도 1시간. 3일권이면 자딩 쪽 숙소로 옮기는 선택지도 계산해 볼 만하다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">4월 비 대비</div><p class="tip-p">상하이 4월 중순은 비가 잦다. 지붕 없는 스탠드는 우비를 챙기고, 우산은 통제될 수 있다.</p></div></div>
-</section>
-    
-<section class="card span2" id="booking-shanghai">
-  <div class="card-head">
-    <span class="slabel"><i></i>예약 · 제휴 <em>/ BOOK</em></span>
-    <span class="hint">새 탭에서 열림</span>
-  </div>
-  <div class="book">
-    <div class="bookgrp">
-    <h4>항공 <em>인천 → 푸동 (PVG)</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.skyscanner.co.kr/transport/flights/icn/pvg/270415/270419/?adults=1" target="_blank" rel="noopener sponsored" data-aff="skyscanner">스카이스캐너<span class="mono">최저가 비교 ↗</span></a><a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&amp;acity=pvg&amp;ddate=2027-04-15&amp;rdate=2027-04-19&amp;triptype=rt&amp;class=y&amp;quantity=1" target="_blank" rel="noopener sponsored" data-aff="trip">트립닷컴<span class="mono">항공+호텔 ↗</span></a><a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20PVG%20from%20ICN%20on%202027-04-15%20through%202027-04-19" target="_blank" rel="noopener sponsored" data-aff="googleflight">구글 플라이트<span class="mono">날짜 ±3일 ↗</span></a></div>
-  </div>
-    <div class="bookgrp">
-    <h4>숙소 <em>인민광장 · 난징동루</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.booking.com/searchresults.ko.html?ss=Shanghai%20People%27s%20Square&amp;checkin=2027-04-15&amp;checkout=2027-04-19&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=KRW" target="_blank" rel="noopener sponsored" data-aff="booking">부킹닷컴<span class="mono">무료 취소 ↗</span></a><a class="btn" href="https://www.agoda.com/ko-kr/search?text=Shanghai%20People%27s%20Square&amp;checkIn=2027-04-15&amp;checkOut=2027-04-19&amp;adults=1&amp;rooms=1" target="_blank" rel="noopener sponsored" data-aff="agoda">아고다<span class="mono">회원가 ↗</span></a></div>
-  </div>
-    <div class="bookgrp">
-    <h4>티켓 <em>3일권 · 2027</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.juss-sports.com/" target="_blank" rel="noopener sponsored" data-aff="juss">Juss Sports (주최)<span class="mono">12월 오픈 예상 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a></div>
-  </div>
-    <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
-  </div>
-</section>
+</section></aside>
   </div>
 </article>
 <article class="guide" id="guide-suzuka" role="tabpanel" aria-labelledby="tab-suzuka" hidden>
@@ -1394,8 +1509,10 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <button class="btn" type="button" data-merge-guide="suzuka">➕ 내 일정 결합하기</button>
   <span class="gactions-note">저장하면 <b>🗓️ 내 저장 · 일정 결합</b> 탭에서 개인 일정과 합칠 수 있습니다.</span>
 </div>
-  <div class="ggrid">
-    
+  <div class="glayout">
+    <div class="gmain">
+      <div class="ggrid">
+        
 <section class="card">
   <div class="card-head">
     <span class="slabel"><i></i>동선 노선도 <em>/ ROUTE</em></span>
@@ -1411,7 +1528,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   </div>
   <p class="map-note">주부공항 → 나고야역(숙소) → 킨테츠 급행 → 시로코·히라타초·이노 → 서킷. 이노역은 도보 17~20분(그랑프리호·쓰 RYDE), 히라타초역은 도보 40분(가장 빠름), 시로코역은 셔틀버스 환승. 쓰(津)에서 이세철도로 이노역까지 가려면 RYDE PASS 승차권을 미리 사야 한다. <span class="mono" style="font-size:10px;color:var(--muted)">노선도는 개략도로, 실제 거리와 비례하지 않습니다.</span></p>
 </section>
-    
+        
 <section class="card" id="seat-suzuka" data-key="suzuka">
   <div class="card-head">
     <span class="slabel"><i></i>좌석 시야 <em>/ SEAT VIEW</em></span>
@@ -1429,7 +1546,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <div class="seatprice"><span>공식홈 <b>230,000원</b></span><span>F1 Tickets <b>520,231원</b></span><span>P1 Travel <b>587,000원</b></span><span>현지가 24,200엔 (U23)</span></div>
   <div class="seatwarn"></div>
 </section>
-    
+        
 <section class="card" id="stops-suzuka">
   <div class="card-head">
     <span class="slabel"><i></i>상세 동선 <em>/ STOPS</em></span>
@@ -1487,7 +1604,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <div class="tl-transit">🚶 이노역 도보 17~20분 / 시로코역 셔틀</div>
 </div></div>
 </section>
-    
+        
 <section class="card" id="stay-suzuka" data-key="suzuka">
   <div class="card-head">
     <span class="slabel"><i></i>숙소 <em>/ STAY</em></span>
@@ -1511,7 +1628,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
     <figcaption class="staycap">깔끔한 싱글/더블 · 나고야역 도보권 · 1박 150,000원 · 2인 1실</figcaption>
   </figure>
 </section>
-    
+        
 <section class="card span2" id="transit-suzuka" data-key="suzuka">
   <div class="card-head">
     <span class="slabel"><i></i>현지 교통수단 4종 비교 <em>/ ACCESS</em></span>
@@ -1526,7 +1643,56 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <p class="transit-pick"><b>지금 선택</b> 3. 나고야 → 시로코 → 셔틀버스 · 킨테츠패스 · 45,000원 — 걷기와 대기의 균형</p>
   <p class="calc-note">현지 교통비는 나고야 숙소 ↔ 서킷 1인 기준 추정액입니다(킨테츠패스 4,900엔 ≈ 45,000원). 실제 운임·패스 가격·셔틀 운영에 따라 달라집니다.</p>
 </section>
-    
+      </div>
+      <div class="ggrid">
+        
+<section class="card span2">
+  <div class="card-head">
+    <span class="slabel"><i></i>좌석 등급 비교 <em>/ 1인 3일권</em></span>
+    <span class="hint">단위: 원</span>
+  </div>
+  <div class="tablescroll">
+    <table class="ptable">
+      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>F1 Tickets</th><th>P1 Travel</th><th>현지가</th></tr></thead>
+      <tbody><tr data-seat="0" class=""><td><b>West Area</b></td><td>스푼 커브 · 서쪽 자유석 (T10~17)</td><td><b>10.5만</b></td><td><b>23.7만</b></td><td><b>22.0만</b></td><td class="na">11,000엔 (U23)</td></tr><tr data-seat="1" class="on"><td><b>C석</b></td><td>2번 코너 ~ S커브 진입 (Upper/Mid/Low)</td><td><b>23.0만</b></td><td class="na">매진</td><td><b>58.7만</b></td><td class="na">24,200엔 (U23)</td></tr><tr data-seat="2" class=""><td><b>B1</b></td><td>1~2번 코너 바깥쪽 (B1)</td><td><b>35.8만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td class="na">37,700엔 (U23)</td></tr><tr data-seat="3" class=""><td><b>V1</b></td><td>메인 스트레이트 피트 맞은편 (V1)</td><td><b>53.2만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td class="na">56,000엔 (U23)</td></tr><tr data-seat="4" class=""><td><b>V2</b></td><td>메인 스트레이트 상단 (V2)</td><td><b>114.0만</b></td><td><b>133.2만</b></td><td><b>114.0만</b></td><td class="na">120,000엔</td></tr></tbody>
+    </table>
+  </div>
+  <p class="calc-note">공식홈: 스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · V2 제외 · F1 Tickets: F1 Tickets 실사가 · C·B1·V1은 현재 매진 · P1 Travel: P1 Travel 실사가 · 부킹피 포함 · V2 미판매</p>
+  <p class="calc-note">2027 스즈카 공식홈 가격은 U23 할인 적용가이며, 현장에서 연령 확인(학생증·여권)을 요구할 수 있습니다. 해외 플랫폼 가격은 성인 기준으로 U23 할인이 적용되지 않습니다. 현지 교통비는 사용자 메모(2026-12-06) 기준 1인 추정액입니다.</p>
+</section>
+        
+<section class="card span2">
+  <div class="card-head">
+    <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
+    <span class="hint">현장에서 바로 쓰는 것들</span>
+  </div>
+  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">U23이 이 가이드의 핵심</div><p class="tip-p">고등학생~만 23세는 공식홈에서 50%. C석 24,200엔, V1 56,000엔. V2만 할인이 없다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">예매는 이미 열렸다</div><p class="tip-p">2026-11-15 오픈. 인기석은 조기 매진 — F1 Tickets에서도 C·B1·V1은 매진으로 표시된다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">킨테츠 패스 4,900엔</div><p class="tip-p">나고야~히라타초·시로코·이노 구간을 커버. 특급열차는 특급권을 따로 사야 한다.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">이노 vs 히라타초 vs 시로코</div><p class="tip-p">이노 도보 17~20분, 히라타초 도보 40분(가장 빠름), 시로코는 셔틀버스. 귀가 때는 히라타초가 가장 조용하다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">쓰 RYDE PASS 루트</div><p class="tip-p">나고야 → 쓰 → 이세철도 → 스즈카서킷이노 → 도보 17분. 승차권은 RYDE PASS에서 미리 사야 하고 7만원대. 피로도·인파가 모두 낮은 대신 준비가 필요하다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">스프린트 주말의 동선</div><p class="tip-p">금요일 예선, 토요일 스프린트, 일요일 결승. 토요일이 가장 빡빡하다.</p></div><div class="tip"><div class="tip-n">07</div><div class="tip-h">지붕은 V2뿐</div><p class="tip-p">비가 오는 주말이면 V2(120,000엔·할인 없음)가 유일한 답. 아니면 우비와 방수 가방.</p></div></div>
+</section>
+        
+<section class="card span2" id="booking-suzuka">
+  <div class="card-head">
+    <span class="slabel"><i></i>예약 · 제휴 <em>/ BOOK</em></span>
+    <span class="hint">새 탭에서 열림</span>
+  </div>
+  <div class="book">
+    <div class="bookgrp">
+    <h4>항공 <em>인천 → 주부 (NGO)</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.skyscanner.co.kr/transport/flights/icn/ngo/270408/270412/?adults=1" target="_blank" rel="noopener sponsored" data-aff="skyscanner">스카이스캐너<span class="mono">최저가 비교 ↗</span></a><a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&amp;acity=ngo&amp;ddate=2027-04-08&amp;rdate=2027-04-12&amp;triptype=rt&amp;class=y&amp;quantity=1" target="_blank" rel="noopener sponsored" data-aff="trip">트립닷컴<span class="mono">항공+호텔 ↗</span></a><a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20NGO%20from%20ICN%20on%202027-04-08%20through%202027-04-12" target="_blank" rel="noopener sponsored" data-aff="googleflight">구글 플라이트<span class="mono">날짜 ±3일 ↗</span></a></div>
+  </div>
+    <div class="bookgrp">
+    <h4>숙소 <em>나고야역 · 사카에</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.booking.com/searchresults.ko.html?ss=Nagoya%20Station&amp;checkin=2027-04-08&amp;checkout=2027-04-12&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=KRW" target="_blank" rel="noopener sponsored" data-aff="booking">부킹닷컴<span class="mono">무료 취소 ↗</span></a><a class="btn" href="https://www.agoda.com/ko-kr/search?text=Nagoya%20Station&amp;checkIn=2027-04-08&amp;checkOut=2027-04-12&amp;adults=1&amp;rooms=1" target="_blank" rel="noopener sponsored" data-aff="agoda">아고다<span class="mono">회원가 ↗</span></a></div>
+  </div>
+    <div class="bookgrp">
+    <h4>티켓 <em>2027 · 스프린트 주말</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.suzukacircuit.jp/" target="_blank" rel="noopener sponsored" data-aff="suzuka">스즈카 공식홈<span class="mono">U23 반값 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a></div>
+  </div>
+    <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
+  </div>
+</section>
+      </div>
+    </div>
+    <aside class="gcalc">
 <section class="card span2" id="calc-suzuka" data-key="suzuka">
   <div class="card-head">
     <span class="slabel"><i></i>총경비 계산기 <em>/ BUDGET</em></span>
@@ -1586,52 +1752,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
       <p class="calc-note">항공 인천 25.8만 / 청주·김포 27.5만 / 대한항공 40.7만 (F1 주말 45~55만대) · 스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · V2 제외 · 숙박은 2인 1실 기준 — 3·4인은 2실로 계산합니다.</p>
     </div>
   </div>
-</section>
-    
-<section class="card span2">
-  <div class="card-head">
-    <span class="slabel"><i></i>좌석 등급 비교 <em>/ 1인 3일권</em></span>
-    <span class="hint">단위: 원</span>
-  </div>
-  <div class="tablescroll">
-    <table class="ptable">
-      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>F1 Tickets</th><th>P1 Travel</th><th>현지가</th></tr></thead>
-      <tbody><tr data-seat="0" class=""><td><b>West Area</b></td><td>스푼 커브 · 서쪽 자유석 (T10~17)</td><td><b>10.5만</b></td><td><b>23.7만</b></td><td><b>22.0만</b></td><td class="na">11,000엔 (U23)</td></tr><tr data-seat="1" class="on"><td><b>C석</b></td><td>2번 코너 ~ S커브 진입 (Upper/Mid/Low)</td><td><b>23.0만</b></td><td class="na">매진</td><td><b>58.7만</b></td><td class="na">24,200엔 (U23)</td></tr><tr data-seat="2" class=""><td><b>B1</b></td><td>1~2번 코너 바깥쪽 (B1)</td><td><b>35.8만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td class="na">37,700엔 (U23)</td></tr><tr data-seat="3" class=""><td><b>V1</b></td><td>메인 스트레이트 피트 맞은편 (V1)</td><td><b>53.2만</b></td><td class="na">매진</td><td><b>133.0만</b></td><td class="na">56,000엔 (U23)</td></tr><tr data-seat="4" class=""><td><b>V2</b></td><td>메인 스트레이트 상단 (V2)</td><td><b>114.0만</b></td><td><b>133.2만</b></td><td><b>114.0만</b></td><td class="na">120,000엔</td></tr></tbody>
-    </table>
-  </div>
-  <p class="calc-note">공식홈: 스즈카 공식홈 U23(고등~만 23세) 50% 할인가 · V2 제외 · F1 Tickets: F1 Tickets 실사가 · C·B1·V1은 현재 매진 · P1 Travel: P1 Travel 실사가 · 부킹피 포함 · V2 미판매</p>
-  <p class="calc-note">2027 스즈카 공식홈 가격은 U23 할인 적용가이며, 현장에서 연령 확인(학생증·여권)을 요구할 수 있습니다. 해외 플랫폼 가격은 성인 기준으로 U23 할인이 적용되지 않습니다. 현지 교통비는 사용자 메모(2026-12-06) 기준 1인 추정액입니다.</p>
-</section>
-    
-<section class="card span2">
-  <div class="card-head">
-    <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
-    <span class="hint">현장에서 바로 쓰는 것들</span>
-  </div>
-  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">U23이 이 가이드의 핵심</div><p class="tip-p">고등학생~만 23세는 공식홈에서 50%. C석 24,200엔, V1 56,000엔. V2만 할인이 없다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">예매는 이미 열렸다</div><p class="tip-p">2026-11-15 오픈. 인기석은 조기 매진 — F1 Tickets에서도 C·B1·V1은 매진으로 표시된다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">킨테츠 패스 4,900엔</div><p class="tip-p">나고야~히라타초·시로코·이노 구간을 커버. 특급열차는 특급권을 따로 사야 한다.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">이노 vs 히라타초 vs 시로코</div><p class="tip-p">이노 도보 17~20분, 히라타초 도보 40분(가장 빠름), 시로코는 셔틀버스. 귀가 때는 히라타초가 가장 조용하다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">쓰 RYDE PASS 루트</div><p class="tip-p">나고야 → 쓰 → 이세철도 → 스즈카서킷이노 → 도보 17분. 승차권은 RYDE PASS에서 미리 사야 하고 7만원대. 피로도·인파가 모두 낮은 대신 준비가 필요하다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">스프린트 주말의 동선</div><p class="tip-p">금요일 예선, 토요일 스프린트, 일요일 결승. 토요일이 가장 빡빡하다.</p></div><div class="tip"><div class="tip-n">07</div><div class="tip-h">지붕은 V2뿐</div><p class="tip-p">비가 오는 주말이면 V2(120,000엔·할인 없음)가 유일한 답. 아니면 우비와 방수 가방.</p></div></div>
-</section>
-    
-<section class="card span2" id="booking-suzuka">
-  <div class="card-head">
-    <span class="slabel"><i></i>예약 · 제휴 <em>/ BOOK</em></span>
-    <span class="hint">새 탭에서 열림</span>
-  </div>
-  <div class="book">
-    <div class="bookgrp">
-    <h4>항공 <em>인천 → 주부 (NGO)</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.skyscanner.co.kr/transport/flights/icn/ngo/270408/270412/?adults=1" target="_blank" rel="noopener sponsored" data-aff="skyscanner">스카이스캐너<span class="mono">최저가 비교 ↗</span></a><a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&amp;acity=ngo&amp;ddate=2027-04-08&amp;rdate=2027-04-12&amp;triptype=rt&amp;class=y&amp;quantity=1" target="_blank" rel="noopener sponsored" data-aff="trip">트립닷컴<span class="mono">항공+호텔 ↗</span></a><a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20NGO%20from%20ICN%20on%202027-04-08%20through%202027-04-12" target="_blank" rel="noopener sponsored" data-aff="googleflight">구글 플라이트<span class="mono">날짜 ±3일 ↗</span></a></div>
-  </div>
-    <div class="bookgrp">
-    <h4>숙소 <em>나고야역 · 사카에</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.booking.com/searchresults.ko.html?ss=Nagoya%20Station&amp;checkin=2027-04-08&amp;checkout=2027-04-12&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=KRW" target="_blank" rel="noopener sponsored" data-aff="booking">부킹닷컴<span class="mono">무료 취소 ↗</span></a><a class="btn" href="https://www.agoda.com/ko-kr/search?text=Nagoya%20Station&amp;checkIn=2027-04-08&amp;checkOut=2027-04-12&amp;adults=1&amp;rooms=1" target="_blank" rel="noopener sponsored" data-aff="agoda">아고다<span class="mono">회원가 ↗</span></a></div>
-  </div>
-    <div class="bookgrp">
-    <h4>티켓 <em>2027 · 스프린트 주말</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.suzukacircuit.jp/" target="_blank" rel="noopener sponsored" data-aff="suzuka">스즈카 공식홈<span class="mono">U23 반값 ↗</span></a><a class="btn" href="https://tickets.formula1.com/en/" target="_blank" rel="noopener sponsored" data-aff="f1tickets">F1 Tickets<span class="mono">해외 공식 스토어 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/f1" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">€ 표시 · 부킹피 포함 ↗</span></a></div>
-  </div>
-    <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
-  </div>
-</section>
+</section></aside>
   </div>
 </article>
 <article class="guide" id="guide-arsenal" role="tabpanel" aria-labelledby="tab-arsenal" hidden>
@@ -1651,8 +1772,10 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <button class="btn" type="button" data-merge-guide="arsenal">➕ 내 일정 결합하기</button>
   <span class="gactions-note">저장하면 <b>🗓️ 내 저장 · 일정 결합</b> 탭에서 개인 일정과 합칠 수 있습니다.</span>
 </div>
-  <div class="ggrid">
-    
+  <div class="glayout">
+    <div class="gmain">
+      <div class="ggrid">
+        
 <section class="card">
   <div class="card-head">
     <span class="slabel"><i></i>동선 노선도 <em>/ ROUTE</em></span>
@@ -1668,7 +1791,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   </div>
   <p class="map-note">히드로 → 킹스크로스(숙소) → 피카딜리 라인 → 아스날역 → 구장 도보 5분. 경기 후엔 할로웨이로드/핀즈베리파크로 흩어져야 덜 막힌다. <span class="mono" style="font-size:10px;color:var(--muted)">노선도는 개략도로, 실제 거리와 비례하지 않습니다.</span></p>
 </section>
-    
+        
 <section class="card" id="seat-arsenal" data-key="arsenal">
   <div class="card-head">
     <span class="slabel"><i></i>좌석 시야 <em>/ SEAT VIEW</em></span>
@@ -1686,7 +1809,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <div class="seatprice"><span>공식홈 <b>210,000원</b></span><span>P1 Travel <b>640,000원</b></span><span>현지가 £32 멤버십 + 정가</span></div>
   <div class="seatwarn"></div>
 </section>
-    
+        
 <section class="card" id="stops-arsenal">
   <div class="card-head">
     <span class="slabel"><i></i>상세 동선 <em>/ STOPS</em></span>
@@ -1744,7 +1867,7 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
   <div class="tl-transit">🚶 아스날역 도보 5분</div>
 </div></div>
 </section>
-    
+        
 <section class="card" id="stay-arsenal" data-key="arsenal">
   <div class="card-head">
     <span class="slabel"><i></i>숙소 <em>/ STAY</em></span>
@@ -1768,8 +1891,57 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
     <figcaption class="staycap">깔끔한 비즈니스 콤팩트룸 · 역 도보 5분 · 1박 170,000원 · 2인 1실</figcaption>
   </figure>
 </section>
-    
-    
+        
+      </div>
+      <div class="ggrid">
+        
+<section class="card span2">
+  <div class="card-head">
+    <span class="slabel"><i></i>좌석 등급 비교 <em>/ 1인 홈경기</em></span>
+    <span class="hint">단위: 원</span>
+  </div>
+  <div class="tablescroll">
+    <table class="ptable">
+      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>P1 Travel</th></tr></thead>
+      <tbody><tr data-seat="0" class=""><td><b>North Bank</b></td><td>북쪽 골대 뒤 1층 (블록 4~13)</td><td><b>14.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="1" class=""><td><b>Clock End</b></td><td>남쪽 시계탑 골대 뒤 (블록 23~28)</td><td><b>14.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="2" class="on"><td><b>East/West 상단</b></td><td>터치라인 2층 앞열 (블록 91·112·134)</td><td><b>21.0만</b></td><td><b>64.0만</b></td></tr><tr data-seat="3" class=""><td><b>Club Level</b></td><td>1.5층 VIP 링 (블록 B41~B84)</td><td><b>80.0만</b></td><td><b>79.0만</b></td></tr></tbody>
+    </table>
+  </div>
+  <p class="calc-note">공식홈: 만 17~18세 Cannon 멤버십 £32 + 경기별 정가 기준 · 발롯 추첨 또는 Ticket Exchange · P1 Travel: P1 Travel 공식 호스피탈리티 €425–525 (빅매치 €1,075+) · 멤버십 없이 100% 확정</p>
+  <p class="calc-note">2026/27 시즌 4~5월 일정은 아직 확정되지 않아 예시 날짜로 계산합니다. 티켓 가격은 Cannon 멤버십과 경기 등급에 따라 달라지며, P1 Travel은 Club Level 호스피탈리티만 취급합니다.</p>
+</section>
+        
+<section class="card span2">
+  <div class="card-head">
+    <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
+    <span class="hint">현장에서 바로 쓰는 것들</span>
+  </div>
+  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">Cannon £32가 입장권</div><p class="tip-p">만 17~18세도 Cannon 가입 가능. 경기 4~6주 전 Ballot에 응모한다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">떨어지면 Ticket Exchange</div><p class="tip-p">시즌권자가 내놓은 표를 상시 대기. 당일에도 나오는 경우가 있다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">P1 Travel은 Club Level만</div><p class="tip-p">일반석은 팔지 않고 호스피탈리티만 판다. €425~525, 빅매치는 €1,075+.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">비공식 리셀은 입장 거부</div><p class="tip-p">StubHub·Viagogo 같은 스텁 리셀은 계정 정지·입장 거부 사례가 있다. 표값보다 위험이 크다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">아스날역은 경기 후 마비</div><p class="tip-p">피카딜리 라인 대신 Highbury &amp; Islington이나 Finsbury Park로 걸어 분산한다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">블록 20~22는 원정석</div><p class="tip-p">Clock End에서도 그 구역은 피해서 예매. 응원석에 앉으면 곤란해진다.</p></div></div>
+</section>
+        
+<section class="card span2" id="booking-arsenal">
+  <div class="card-head">
+    <span class="slabel"><i></i>예약 · 제휴 <em>/ BOOK</em></span>
+    <span class="hint">새 탭에서 열림</span>
+  </div>
+  <div class="book">
+    <div class="bookgrp">
+    <h4>항공 <em>인천 → 히드로 (LHR)</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.skyscanner.co.kr/transport/flights/icn/lon/270415/270421/?adults=1" target="_blank" rel="noopener sponsored" data-aff="skyscanner">스카이스캐너<span class="mono">최저가 비교 ↗</span></a><a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&amp;acity=lon&amp;ddate=2027-04-15&amp;rdate=2027-04-21&amp;triptype=rt&amp;class=y&amp;quantity=1" target="_blank" rel="noopener sponsored" data-aff="trip">트립닷컴<span class="mono">항공+호텔 ↗</span></a><a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20LHR%20from%20ICN%20on%202027-04-15%20through%202027-04-21" target="_blank" rel="noopener sponsored" data-aff="googleflight">구글 플라이트<span class="mono">날짜 ±3일 ↗</span></a></div>
+  </div>
+    <div class="bookgrp">
+    <h4>숙소 <em>킹스크로스</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.booking.com/searchresults.ko.html?ss=Kings%20Cross%20London&amp;checkin=2027-04-15&amp;checkout=2027-04-21&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=KRW" target="_blank" rel="noopener sponsored" data-aff="booking">부킹닷컴<span class="mono">무료 취소 ↗</span></a><a class="btn" href="https://www.agoda.com/ko-kr/search?text=Kings%20Cross%20London&amp;checkIn=2027-04-15&amp;checkOut=2027-04-21&amp;adults=1&amp;rooms=1" target="_blank" rel="noopener sponsored" data-aff="agoda">아고다<span class="mono">회원가 ↗</span></a></div>
+  </div>
+    <div class="bookgrp">
+    <h4>티켓 <em>2026/27 · 홈경기</em></h4>
+    <div class="btnrow"><a class="btn primary" href="https://www.arsenal.com/tickets" target="_blank" rel="noopener sponsored" data-aff="arsenal">Arsenal 공식 티켓<span class="mono">Cannon + Ballot ↗</span></a><a class="btn" href="https://www.arsenal.com/membership" target="_blank" rel="noopener sponsored" data-aff="arsenal">Cannon 멤버십<span class="mono">£32 · 만 17~18세 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/football" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">Club Level 확정 ↗</span></a></div>
+  </div>
+    <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
+  </div>
+</section>
+      </div>
+    </div>
+    <aside class="gcalc">
 <section class="card span2" id="calc-arsenal" data-key="arsenal">
   <div class="card-head">
     <span class="slabel"><i></i>총경비 계산기 <em>/ BUDGET</em></span>
@@ -1825,54 +1997,31 @@ html[data-theme="dark"] .costtotal{border:1px solid #2A2D31}
       <p class="calc-note">항공 중국남방 경유 72만~ / 직항 136~146만 (3월·비수기 최저) · 만 17~18세 Cannon 멤버십 £32 + 경기별 정가 기준 · 발롯 추첨 또는 Ticket Exchange · 숙박은 2인 1실 기준 — 3·4인은 2실로 계산합니다.</p>
     </div>
   </div>
-</section>
-    
-<section class="card span2">
-  <div class="card-head">
-    <span class="slabel"><i></i>좌석 등급 비교 <em>/ 1인 홈경기</em></span>
-    <span class="hint">단위: 원</span>
+</section></aside>
   </div>
-  <div class="tablescroll">
-    <table class="ptable">
-      <thead><tr><th>좌석</th><th>구간</th><th>공식홈</th><th>P1 Travel</th></tr></thead>
-      <tbody><tr data-seat="0" class=""><td><b>North Bank</b></td><td>북쪽 골대 뒤 1층 (블록 4~13)</td><td><b>14.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="1" class=""><td><b>Clock End</b></td><td>남쪽 시계탑 골대 뒤 (블록 23~28)</td><td><b>14.5만</b></td><td><b>64.0만</b></td></tr><tr data-seat="2" class="on"><td><b>East/West 상단</b></td><td>터치라인 2층 앞열 (블록 91·112·134)</td><td><b>21.0만</b></td><td><b>64.0만</b></td></tr><tr data-seat="3" class=""><td><b>Club Level</b></td><td>1.5층 VIP 링 (블록 B41~B84)</td><td><b>80.0만</b></td><td><b>79.0만</b></td></tr></tbody>
-    </table>
+</article>
+<article class="guide soonpanel" id="guide-nba" role="tabpanel" aria-labelledby="sport-nba" hidden>
+  <header class="ghead">
+    <div>
+      <div class="geyebrow">NBA · 인디애나 페이서스 · 준비중</div>
+      <h2 class="gtitle">인디애나 페이서스 <small>Coming Soon</small></h2>
+      <div class="gbadges"><span class="badge warn">좌석·항공 가이드 준비중</span><span class="badge">게인브리지필드하우스</span><span class="badge">타이리스 할리버튼</span></div>
+    </div>
+    <div class="gfacts">
+      <div class="fact"><div class="fact-k">도시</div><div class="fact-v">인디애나폴리스</div></div>
+      <div class="fact"><div class="fact-k">홈구장</div><div class="fact-v">게인브리지필드하우스</div></div>
+      <div class="fact"><div class="fact-k">시즌</div><div class="fact-v">2026/27</div></div>
+      <div class="fact"><div class="fact-k">상태</div><div class="fact-v">준비중</div></div>
+    </div>
+  </header>
+  <p class="gintro">F1·EPL과 같은 형식(노선도 · 좌석 시야 · 숙소 · 총경비 계산기)으로 NBA 인디애나 페이서스 가이드를 준비하고 있습니다.</p>
+  <div class="soonbox">
+    <div class="soonbox-h">🏀 NBA 가이드 준비중</div>
+    <p>할리버튼 홈경기 좌석 등급별 시야, 인디애나폴리스 항공·숙소, 티켓 구매처와 총경비 계산기를 한 화면에 담아 곧 열 예정입니다.</p>
+    <button class="btn primary" type="button" data-jump-sport="f1">🏎️ F1 가이드 먼저 보기</button>
   </div>
-  <p class="calc-note">공식홈: 만 17~18세 Cannon 멤버십 £32 + 경기별 정가 기준 · 발롯 추첨 또는 Ticket Exchange · P1 Travel: P1 Travel 공식 호스피탈리티 €425–525 (빅매치 €1,075+) · 멤버십 없이 100% 확정</p>
-  <p class="calc-note">2026/27 시즌 4~5월 일정은 아직 확정되지 않아 예시 날짜로 계산합니다. 티켓 가격은 Cannon 멤버십과 경기 등급에 따라 달라지며, P1 Travel은 Club Level 호스피탈리티만 취급합니다.</p>
-</section>
-    
-<section class="card span2">
-  <div class="card-head">
-    <span class="slabel"><i></i>직관 팁 <em>/ NOTES</em></span>
-    <span class="hint">현장에서 바로 쓰는 것들</span>
+</article>
   </div>
-  <div class="tips"><div class="tip"><div class="tip-n">01</div><div class="tip-h">Cannon £32가 입장권</div><p class="tip-p">만 17~18세도 Cannon 가입 가능. 경기 4~6주 전 Ballot에 응모한다.</p></div><div class="tip"><div class="tip-n">02</div><div class="tip-h">떨어지면 Ticket Exchange</div><p class="tip-p">시즌권자가 내놓은 표를 상시 대기. 당일에도 나오는 경우가 있다.</p></div><div class="tip"><div class="tip-n">03</div><div class="tip-h">P1 Travel은 Club Level만</div><p class="tip-p">일반석은 팔지 않고 호스피탈리티만 판다. €425~525, 빅매치는 €1,075+.</p></div><div class="tip"><div class="tip-n">04</div><div class="tip-h">비공식 리셀은 입장 거부</div><p class="tip-p">StubHub·Viagogo 같은 스텁 리셀은 계정 정지·입장 거부 사례가 있다. 표값보다 위험이 크다.</p></div><div class="tip"><div class="tip-n">05</div><div class="tip-h">아스날역은 경기 후 마비</div><p class="tip-p">피카딜리 라인 대신 Highbury &amp; Islington이나 Finsbury Park로 걸어 분산한다.</p></div><div class="tip"><div class="tip-n">06</div><div class="tip-h">블록 20~22는 원정석</div><p class="tip-p">Clock End에서도 그 구역은 피해서 예매. 응원석에 앉으면 곤란해진다.</p></div></div>
-</section>
-    
-<section class="card span2" id="booking-arsenal">
-  <div class="card-head">
-    <span class="slabel"><i></i>예약 · 제휴 <em>/ BOOK</em></span>
-    <span class="hint">새 탭에서 열림</span>
-  </div>
-  <div class="book">
-    <div class="bookgrp">
-    <h4>항공 <em>인천 → 히드로 (LHR)</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.skyscanner.co.kr/transport/flights/icn/lon/270415/270421/?adults=1" target="_blank" rel="noopener sponsored" data-aff="skyscanner">스카이스캐너<span class="mono">최저가 비교 ↗</span></a><a class="btn" href="https://kr.trip.com/flights/showfarefirst?dcity=icn&amp;acity=lon&amp;ddate=2027-04-15&amp;rdate=2027-04-21&amp;triptype=rt&amp;class=y&amp;quantity=1" target="_blank" rel="noopener sponsored" data-aff="trip">트립닷컴<span class="mono">항공+호텔 ↗</span></a><a class="btn" href="https://www.google.com/travel/flights?q=Flights%20to%20LHR%20from%20ICN%20on%202027-04-15%20through%202027-04-21" target="_blank" rel="noopener sponsored" data-aff="googleflight">구글 플라이트<span class="mono">날짜 ±3일 ↗</span></a></div>
-  </div>
-    <div class="bookgrp">
-    <h4>숙소 <em>킹스크로스</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.booking.com/searchresults.ko.html?ss=Kings%20Cross%20London&amp;checkin=2027-04-15&amp;checkout=2027-04-21&amp;group_adults=1&amp;no_rooms=1&amp;selected_currency=KRW" target="_blank" rel="noopener sponsored" data-aff="booking">부킹닷컴<span class="mono">무료 취소 ↗</span></a><a class="btn" href="https://www.agoda.com/ko-kr/search?text=Kings%20Cross%20London&amp;checkIn=2027-04-15&amp;checkOut=2027-04-21&amp;adults=1&amp;rooms=1" target="_blank" rel="noopener sponsored" data-aff="agoda">아고다<span class="mono">회원가 ↗</span></a></div>
-  </div>
-    <div class="bookgrp">
-    <h4>티켓 <em>2026/27 · 홈경기</em></h4>
-    <div class="btnrow"><a class="btn primary" href="https://www.arsenal.com/tickets" target="_blank" rel="noopener sponsored" data-aff="arsenal">Arsenal 공식 티켓<span class="mono">Cannon + Ballot ↗</span></a><a class="btn" href="https://www.arsenal.com/membership" target="_blank" rel="noopener sponsored" data-aff="arsenal">Cannon 멤버십<span class="mono">£32 · 만 17~18세 ↗</span></a><a class="btn" href="https://www.p1travel.com/en/football" target="_blank" rel="noopener sponsored" data-aff="p1travel">P1 Travel<span class="mono">Club Level 확정 ↗</span></a></div>
-  </div>
-    <p class="affnote">예약 링크는 <b>제휴 링크 자리 표시</b>입니다. 각 링크의 <code>data-aff</code> 값에 파트너 ID를 붙이면 수수료가 발생하는 구조로 바로 연결할 수 있습니다. 최종 결제 전 해당 사이트의 가격·수수료·취소 조건을 다시 확인하세요.</p>
-  </div>
-</section>
-  </div>
-</article></div>
 
   <section class="section wrap" id="notes">
     <div class="section-head">
@@ -2423,12 +2572,21 @@ var TOPBAR_H = 112;
     var g = byKey[key];
     if (!g) return;
     activeKey = key;
+    document.body.classList.remove('nba-mode');
     $$('.guide').forEach(function (p) { p.hidden = p.id !== 'guide-' + key; });
-    $$('.gcard[data-guide]').forEach(function (c) {
-      var on = c.getAttribute('data-guide') === key;
+    $$('.gcard.sport').forEach(function (c) {
+      var on = c.getAttribute('data-sport') === g.sport;
       c.classList.toggle('on', on);
       c.setAttribute('aria-selected', String(on));
     });
+    $$('.matchgroup').forEach(function (gr) { gr.hidden = gr.getAttribute('data-sport') !== g.sport; });
+    $$('.mbtn[data-guide]').forEach(function (b) {
+      var on = b.getAttribute('data-guide') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    var mb = el('mbSport');
+    if (mb) mb.textContent = g.sportLabel;
     var nr = el('navRoute'), nc = el('navCalc'), nb = el('navBook');
     if (nr) nr.setAttribute('href', '#guide-' + key);
     if (nc) nc.setAttribute('href', '#calc-' + key);
@@ -2437,6 +2595,30 @@ var TOPBAR_H = 112;
       try { history.replaceState(null, '', '#guide-' + key); } catch (e) {}
     }
     updateMtot();
+  }
+
+  /* 1단계 종목 선택 — 해당 종목의 첫 경기를 바로 열고 2단계 바를 보여 준다 */
+  function showSport(sport, scroll) {
+    var group = document.querySelector('.matchgroup[data-sport="' + sport + '"]');
+    var first = group ? group.querySelector('.mbtn[data-guide]') : null;
+    if (first) {
+      showGuide(first.getAttribute('data-guide'), true);
+    } else {
+      document.body.classList.add('nba-mode');
+      $$('.gcard.sport').forEach(function (c) {
+        var on = c.getAttribute('data-sport') === sport;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-selected', String(on));
+      });
+      $$('.matchgroup').forEach(function (gr) { gr.hidden = gr.getAttribute('data-sport') !== sport; });
+      $$('.guide').forEach(function (p) { p.hidden = p.id !== 'guide-nba'; });
+      var mb = el('mbSport');
+      if (mb) mb.textContent = 'NBA · USA';
+    }
+    if (scroll) {
+      var bar = el('matchBar');
+      if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.pageYOffset - TOPBAR_H, behavior: 'smooth' });
+    }
   }
 
   /* ---------------- stop focus ---------------- */
@@ -2553,7 +2735,21 @@ var TOPBAR_H = 112;
       }
     }
 
-    var gcard = t.closest ? t.closest('.gcard[data-guide]') : null;
+    var sportCard = t.closest ? t.closest('.gcard.sport') : null;
+    if (sportCard) {
+      showSport(sportCard.getAttribute('data-sport'), true);
+      return;
+    }
+
+    var jumpSport = t.closest ? t.closest('[data-jump-sport]') : null;
+    if (jumpSport) {
+      showSport(jumpSport.getAttribute('data-jump-sport'), false);
+      var jp = el('guide-' + activeKey);
+      if (jp) window.scrollTo({ top: jp.getBoundingClientRect().top + window.pageYOffset - TOPBAR_H, behavior: 'smooth' });
+      return;
+    }
+
+    var gcard = t.closest ? t.closest('.mbtn[data-guide]') : null;
     if (gcard) {
       showGuide(gcard.getAttribute('data-guide'), true);
       var panel = el('guide-' + gcard.getAttribute('data-guide'));
@@ -2571,26 +2767,6 @@ var TOPBAR_H = 112;
       } else {
         var h3 = byKey[k3].hotels[state[k3].hotel];
         openModal(h3.img, h3.name, h3.name + ' — ' + h3.caption);
-      }
-      return;
-    }
-
-    var fbtn = t.closest ? t.closest('.fbtn') : null;
-    if (fbtn) {
-      $$('.fbtn').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); });
-      fbtn.classList.add('on');
-      fbtn.setAttribute('aria-selected', 'true');
-      var sport = fbtn.getAttribute('data-sport');
-      var first = null;
-      $$('.gcard').forEach(function (c) {
-        var sp = c.getAttribute('data-sport');
-        var show = sport === 'all' || sp === sport;
-        c.style.display = show ? '' : 'none';
-        if (show && c.getAttribute('data-guide') && !first) first = c;
-      });
-      if (first && (sport !== 'all')) {
-        var target = first.getAttribute('data-guide');
-        if (target !== activeKey) showGuide(target, true);
       }
       return;
     }
