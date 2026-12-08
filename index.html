@@ -10448,12 +10448,16 @@ html[data-theme="dark"] .staychip.on .staychip-tier{color:rgba(0,0,0,.6);border-
         <div class="fb-cur"><span>현재 가이드</span><b id="fbCur">—</b></div>
         <input type="hidden" id="fbGuide" name="guide" value="">
         <input type="hidden" id="fbUrl" name="page" value="">
+        <input type="hidden" id="fbReaction" name="reaction" value="">
+        <input type="hidden" id="fbSubject" name="_subject" value="[GRANDSTAND 피드백]">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
         <div class="fb-chips" role="group" aria-label="반응 선택">
           <button type="button" class="fb-chip" data-reaction="👍 도움 됐어요" aria-pressed="false">👍 도움 됐어요</button>
           <button type="button" class="fb-chip" data-reaction="👎 아쉬워요" aria-pressed="false">👎 아쉬워요</button>
         </div>
         <label class="fb-lbl" for="fbMsg">한 줄 의견</label>
-        <input id="fbMsg" type="text" maxlength="300" autocomplete="off" placeholder="틀린 가격, 추가할 팀, 불편한 점 등을 편하게 적어주세요">
+        <input id="fbMsg" name="message" type="text" maxlength="300" autocomplete="off" placeholder="틀린 가격, 추가할 팀, 불편한 점 등을 편하게 적어주세요">
         <p class="fb-err" id="fbErr" role="alert"></p>
         <div class="fb-actions">
           <button class="btn primary" type="submit" id="fbSend">보내기</button>
@@ -12302,9 +12306,9 @@ var TOPBAR_H = 112;
   else initAll();
 })();
 
-/* v0.4 — 의견 보내기: 플로팅 버튼 + 모달 · Formsubmit.co AJAX 전송 */
+/* v0.5 — 의견 보내기: 플로팅 버튼 + 모달 · Formsubmit.co 숨은 iframe 폼 POST(CORS 회피) */
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/gyul090123@naver.com';
+  var ENDPOINT = 'https://formsubmit.co/gyul090123@naver.com';
   var fab = document.getElementById('fbFab');
   var modal = document.getElementById('fbModal');
   var form = document.getElementById('fbForm');
@@ -12321,6 +12325,28 @@ var TOPBAR_H = 112;
   var chips = Array.prototype.slice.call(modal.querySelectorAll('.fb-chip'));
   var reaction = '';
   var sending = false;
+
+  /* Formsubmit은 다른 출처라 fetch(CORS)로는 응답을 읽을 수 없다.
+     페이지 이동 없이 보내려고 숨은 iframe을 폼 target으로 두고 일반 POST로 제출한다. */
+  var sink = null;
+  function ensureSink() {
+    if (sink && sink.parentNode) return sink;
+    sink = document.createElement('iframe');
+    sink.name = 'fb_sink';
+    sink.id = 'fbSink';
+    sink.title = 'feedback';
+    sink.setAttribute('aria-hidden', 'true');
+    sink.setAttribute('tabindex', '-1');
+    sink.style.cssText = 'display:none;width:0;height:0;border:0';
+    (document.body || document.documentElement).appendChild(sink);
+    return sink;
+  }
+  ensureSink(); /* 페이지 로드 때 한 번만 만들고, 이후 제출은 같은 iframe으로 받는다 */
+
+  function setField(name, val) {
+    var el = form.elements ? form.elements[name] : null;
+    if (el) el.value = val || '';
+  }
 
   function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
@@ -12358,6 +12384,7 @@ var TOPBAR_H = 112;
     curEl.textContent = name;
     guideEl.value = name;
     urlEl.value = location.href;
+    setField('reaction', '');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     fab.setAttribute('aria-expanded', 'true');
@@ -12419,38 +12446,50 @@ var TOPBAR_H = 112;
     }
     setErr('');
     var guide = guideEl.value || guideName();
-    var body = {
-      reaction: reaction || '미선택',
-      message: msg || '(의견 없음)',
-      guide: guide,
-      page: location.href,
-      _subject: '[GRANDSTAND 피드백] ' + guide,
-      _captcha: 'false',
-      _template: 'table'
-    };
+    /* 폼 안 hidden 필드에 값을 채운 뒤 그대로 POST 한다(action=formsubmit, target=숨은 iframe) */
+    setField('reaction', reaction || '미선택');
+    setField('message', msg || '(의견 없음)');
+    setField('guide', guide);
+    setField('page', location.href);
+    setField('_subject', '[GRANDSTAND 피드백] ' + guide);
+    setField('_captcha', 'false');
+    setField('_template', 'table');
+
     sending = true;
     sendBtn.disabled = true;
     sendBtn.textContent = '보내는 중…';
-    var ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    var opts = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(body)
-    };
-    if (ctrl) opts.signal = ctrl.signal;
-    fetch(ENDPOINT, opts).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j || {} }; });
-    }).then(function (res) {
+
+    var frame = ensureSink();
+    var finished = false;
+    var timer = null;
+    var onLoad = null;
+    function finish() {
+      if (finished) return;
+      finished = true;
       if (timer) clearTimeout(timer);
-      var s = res.j.success;
-      var good = (s === true || s === 'true' || s === 'True' || s === 'TRUE');
-      if (res.ok && good) showDone();
-      else showFail();
-    }).catch(function () {
+      if (onLoad) frame.removeEventListener('load', onLoad);
+      showDone();
+    }
+
+    form.setAttribute('action', ENDPOINT);
+    form.setAttribute('method', 'POST');
+    form.setAttribute('target', 'fb_sink');
+    form.setAttribute('accept-charset', 'UTF-8');
+
+    /* iframe이 응답 페이지를 받아 load되면 완료. 응답을 읽을 수 없으니 최대 3초 뒤에는 완료로 처리한다. */
+    onLoad = function () { finish(); };
+    frame.addEventListener('load', onLoad);
+    timer = setTimeout(finish, 3000);
+
+    try {
+      /* 네이티브 submit — submit 이벤트를 다시 태우지 않고 폼 그대로 POST 한다 */
+      if (typeof HTMLFormElement.prototype.submit === 'function') HTMLFormElement.prototype.submit.call(form);
+      else form.submit();
+    } catch (e) {
       if (timer) clearTimeout(timer);
+      if (onLoad) frame.removeEventListener('load', onLoad);
       showFail();
-    });
+    }
   });
 })();
 
