@@ -13932,6 +13932,17 @@ var TOPBAR_H = 112;
     a.addEventListener('click', function () { setView('official', { noScroll: true }); });
   });
 
+  if ('scrollRestoration' in history) {
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+  }
+
+  function scrollTopIfNoHash() {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () { window.scrollTo(0, 0); });
+    }
+  }
+
   function initAll() {
     var shared = decodeShare(location.hash);
     if (shared) window.__SHARED__ = shared;
@@ -13943,7 +13954,11 @@ var TOPBAR_H = 112;
     renderItinTabs();
     renderItinerary();
     if (shared) setView('routes', { noScroll: true });
+    scrollTopIfNoHash();
   }
+
+  window.addEventListener('pageshow', scrollTopIfNoHash);
+  window.addEventListener('load', scrollTopIfNoHash);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
   else initAll();
